@@ -9,6 +9,8 @@ DIAL
 
 # O que é?
 
+> Ref. arquivo [Brainstorm](./tmp/brainstorm.md)
+
 **DIAL** é um projeto open-source que pretende atender:
 
 1. Descoberta de agentes, capacidades e parâmetros em sistemas federados.
