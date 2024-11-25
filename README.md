@@ -26,10 +26,10 @@ DIAL
 
 ... WIP
 
-# Contribuindo
+# Links
 
-[... WIP](./CONTRIBUTING.md)
-
-# Licença
-
-[... WIP](./LICENSE)
+- [Código de Conduta](./CODE_OF_CONDUCT.md)
+- [Contribuindo](./CONTRIBUTING.md)
+- [Policiamento](./POLICY.md)
+- [Reportando](./REPORTING.md)
+- [Licença](./LICENSE)
