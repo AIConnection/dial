@@ -7,7 +7,7 @@ DIAL
  
 [![GitHub stars](https://img.shields.io/github/stars/AIConnection/dial.svg?style=for-the-badge&label=Stars&logo=github)](https://github.com/AIConnection/dial)
 
-# O que é o DIAL
+# O que é?
 
 **DIAL** é um projeto open-source que pretende atender:
 
