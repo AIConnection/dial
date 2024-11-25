@@ -7,7 +7,7 @@ DIAL
  
 [![GitHub stars](https://img.shields.io/github/stars/AIConnection/dial.svg?style=for-the-badge&label=Stars&logo=github)](https://github.com/AIConnection/dial)
 
-# Resumo
+# O que é o DIAL
 
 **DIAL** é um projeto open-source que pretende atender:
 
@@ -15,3 +15,19 @@ DIAL
 2. Interação com ontologias para inferência semântica e validação.
 3. Coordenação de tarefas entre hubs e agentes especializados.
 4. Integração simplificada para humanos, sistemas e LLMs.
+
+# Instalando
+
+... WIP
+
+# Atualizando
+
+... WIP
+
+# Contribuindo
+
+[... WIP](./CONTRIBUTING.md)
+
+# Licença
+
+[... WIP](./LICENSE)
