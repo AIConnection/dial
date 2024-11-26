@@ -1,7 +1,7 @@
 DIAL
 ==========
 
-<img src="./logo/logo_01.jpeg" alt="DIAL logo" height="90px" align="right" />
+<img src="./logo/logo250x250.png" alt="DIAL logo" height="90px" align="right" />
 
 **DIAL**: (Distributed Infraestructure Agent Language) é um protocolo de linguagem declarativa para interação semântica em infraestruturas distribuídas com agentes inteligentes.
  
