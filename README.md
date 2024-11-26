@@ -1,15 +1,29 @@
-DIAL
-==========
+<p align="center">
+  <a href="https://fvideen.com.br"><img src="./logo/logo250x250.png" alt="Logo" height=170></a>
+</p>
+<p align="center">
+    <img src="https://img.shields.io/github/stars/AIConnection/dial" alt="stars">
+    <a href="./BENCH.md"><img src="https://img.shields.io/static/v1?label=speed&message=fast&color=success" alt="DIAL speed" /></a>
+</p>
 
-<img src="./logo/logo250x250.png" alt="DIAL logo" height="90px" align="right" />
+<div align="center">
+  <a href="./CONTRIBUTING.md">Contribuindo</a>
+  <span>&nbsp;&nbsp;•&nbsp;&nbsp;</span>
+  <a href="./CODE_OF_CONDUCT.md">Código de Conduta</a>
+  <span>&nbsp;&nbsp;•&nbsp;&nbsp;</span>
+  <a href="./REPORTING.md">Reportando</a>
+  <span>&nbsp;&nbsp;•&nbsp;&nbsp;</span>
+  <a href="https://github.com/AIConnection/dial/issues/new">Issues</a>
+  <span>&nbsp;&nbsp;•&nbsp;&nbsp;</span>
+<a href="https://github.com/AIConnection/dial/releases/tag/canary">Canary</a>
+  <br />
+</div>
 
-**DIAL**: (Distributed Infraestructure Agent Language) é um protocolo de linguagem declarativa para interação semântica em infraestruturas distribuídas com agentes inteligentes.
+### [Read the docs →](./tmp/brainstorm.md)
+
+**DIAL (Distributed Infraestructure Agent Language):** é um protocolo de linguagem declarativa para interação semântica em infraestruturas distribuídas com agentes inteligentes.
  
-[![GitHub stars](https://img.shields.io/github/stars/AIConnection/dial.svg?style=for-the-badge&label=Stars&logo=github)](https://github.com/AIConnection/dial)
-
-# O que é?
-
-> Ref. arquivo [Brainstorm](./tmp/brainstorm.md)
+## O que é?
 
 **DIAL** é um projeto open-source que pretende atender:
 
@@ -26,9 +40,9 @@ DIAL
 
 ... WIP
 
-# Exemplos
+## Exemplos
 
-## Registro de Agentes e Capacidades
+### Registro de Agentes e Capacidades
 
 Agente de transporte se registrando no Hub de Logística:
 
@@ -45,7 +59,7 @@ Esse comando:
 - Especifica suas capacidades e ontologias utilizadas.
 - Define seu tópico MQTT para comunicação.
 
-## Descoberta de Capacidades
+### Descoberta de Capacidades
 
 O Hub de Saúde consulta o Serviço de Registro Global para encontrar hubs especializados em logística:
 
@@ -66,7 +80,7 @@ Resposta do Serviço de Registro Global:
 ]
 ```
 
-## Localizar Agentes
+### Localizar Agentes
 
 Após descobrir o Hub de Logística, o Hub de Saúde consulta para identificar agentes disponíveis:
 
@@ -87,7 +101,7 @@ Resposta:
 ]
 ```
 
-## Envio de Comando para um Agente
+### Envio de Comando para um Agente
 
 Após identificar o agente, o Hub de Saúde delega a tarefa de entrega:
 
@@ -110,7 +124,7 @@ Resposta do agente via MQTT:
 }
 ```
 
-## Consulta de Ontologias
+### Consulta de Ontologias
 
 O Hub de Logística consulta a LogisticsOntology para obter relações entre "veículo" e "carga":
 
@@ -136,7 +150,7 @@ Resposta da ontologia:
 
 ```
 
-# Proposta
+## Proposta
 
 É realmente interessante como explorar a integração de diferentes tecnologias para criar uma solução robusta e inteligente!
 
@@ -183,15 +197,16 @@ Esta abordagem pode trazer benefícios significativos em diversos cenários, des
 * A utilização de um hub central e hubs especializados facilita a colaboração e a escalabilidade do sistema.
 * A linguagem DIAL oferece uma forma estruturada e compreensível de interagir com a infraestrutura.
 
-# Arquivos
+## Arquivos
 
 - [NOTICE](./NOTICE): Arquivo contendo todas as restrições de licenças que utlizamos em nosso código fonte ou em bibliotecas terceiras.
 - [HEADER](./HEADER): Arquivo que contém o cabeçalho da licença p/ incluir nos arquivos código fonte do projeto.
 
-# Links
+## Links
 
-- [Código de Conduta](./CODE_OF_CONDUCT.md)
-- [Contribuindo](./CONTRIBUTING.md)
-- [Policiamento](./POLICY.md)
-- [Reportando](./REPORTING.md)
-- [Licença](./LICENSE)
+- Intro
+    - [Código de Conduta](./CODE_OF_CONDUCT.md)
+    - [Contribuindo](./CONTRIBUTING.md)
+    - [Policiamento](./POLICY.md)
+    - [Reportando](./REPORTING.md)
+    - [Licença](./LICENSE)
