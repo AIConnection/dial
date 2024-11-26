@@ -94,7 +94,11 @@ Após identificar o agente, o Hub de Saúde delega a tarefa de entrega:
 ```sql
 INSERT TO AGENT "TransportAgentA" 
 TASK "Delivery" 
-DETAILS { "pickup_location": "Pharmacy X", "delivery_location": "Hospital Y", "deadline": "2024-11-24 14:00" }
+DETAILS {
+    "pickup_location": "Pharmacy X",
+    "delivery_location": "Hospital Y",
+    "deadline": "2024-11-24 14:00"
+}
 ```
 
 Resposta do agente via MQTT:
