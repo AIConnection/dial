@@ -197,16 +197,17 @@ Esta abordagem pode trazer benefícios significativos em diversos cenários, des
 * A utilização de um hub central e hubs especializados facilita a colaboração e a escalabilidade do sistema.
 * A linguagem DIAL oferece uma forma estruturada e compreensível de interagir com a infraestrutura.
 
-## Arquivos
+## Diretórios e Arquivos
 
 - [NOTICE](./NOTICE): Arquivo contendo todas as restrições de licenças que utlizamos em nosso código fonte ou em bibliotecas terceiras.
 - [HEADER](./HEADER): Arquivo que contém o cabeçalho da licença p/ incluir nos arquivos código fonte do projeto.
+- [dial_ex](./dial_ex/README.md): Projeto Elixir/Erlang Umbrella, onde podemos encontrar projetos ref. à implementação da linguagem DIAL.
 
 ## Links
 
 - Intro
     - [Código de Conduta](./CODE_OF_CONDUCT.md)
     - [Contribuindo](./CONTRIBUTING.md)
-    - [Policiamento](./POLICY.md)
     - [Reportando](./REPORTING.md)
+    - [Política](./POLICY.md)
     - [Licença](./LICENSE)
