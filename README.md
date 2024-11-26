@@ -29,7 +29,7 @@ DIAL
 # Outros
 
 - [NOTICE](./NOTICE): Arquivo contendo todas as restrições de licenças que utlizamos em nosso código fonte ou em bibliotecas terceiras.
-- [HEADER](./HEADER): Arquivo que contém o cabeçalho da licença p/ incluir nos arquivos fontes.
+- [HEADER](./HEADER): Arquivo que contém o cabeçalho da licença p/ incluir nos arquivos código fonte do projeto.
 
 # Links
 

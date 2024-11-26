@@ -3261,5 +3261,3 @@ Agentes podem ser atualizados para incorporar novos BPMs ou resolver semânticas
 Essa arquitetura combina o DIAL como linguagem semântica, HTTP como transporte frontend e MQTT para comunicação interna. Os agentes assumem a responsabilidade pela interpretação semântica, execução de BPMs e uso de LLMs, enquanto o servidor DIAL atua como intermediário para consumir e distribuir as instruções.
 
 Se precisar, posso expandir ou detalhar partes específicas, como a implementação do servidor ou o fluxo de agentes.
-
-alall
