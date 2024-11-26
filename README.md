@@ -50,13 +50,20 @@ Esse comando:
 O Hub de Saúde consulta o Serviço de Registro Global para encontrar hubs especializados em logística:
 
 ```dial
-QUERY HUBS WHERE CAPABILITIES CONTAINS "Transport" RETURN ["HubID", "Endpoint", "Capabilities"]
+QUERY HUBS WHERE CAPABILITIES CONTAINS "Transport" 
+RETURN ["HubID", "Endpoint", "Capabilities"]
 ```
 
 Resposta do Serviço de Registro Global:
 
 ```json
-[ { "HubID": "LogisticsHub", "Endpoint": "mqtt://global/logistics", "Capabilities": ["Transport", "Delivery Scheduling"] } ]
+[ 
+    {
+        "HubID": "LogisticsHub",
+        "Endpoint": "mqtt://global/logistics",
+        "Capabilities": ["Transport", "Delivery Scheduling"]
+    }
+]
 ```
 
 ## Localizar Agentes
@@ -64,13 +71,20 @@ Resposta do Serviço de Registro Global:
 Após descobrir o Hub de Logística, o Hub de Saúde consulta para identificar agentes disponíveis:
 
 ```dial
-QUERY AGENTS IN HUB "LogisticsHub" WHERE STATUS = "Available" AND CAPABILITIES CONTAINS "Transport" RETURN ["AgentID", "MQTT_TOPIC"]
+QUERY AGENTS IN HUB "LogisticsHub" 
+WHERE STATUS = "Available" AND CAPABILITIES CONTAINS "Transport" 
+RETURN ["AgentID", "MQTT_TOPIC"]
 ```
 
 Resposta:
 
 ```json
-[ { "AgentID": "TransportAgentA", "MQTT_TOPIC": "logistics/transport-agent-a" } ]
+[
+    {
+        "AgentID": "TransportAgentA",
+        "MQTT_TOPIC": "logistics/transport-agent-a"
+    }
+]
 ```
 
 ## Envio de Comando para um Agente
@@ -78,13 +92,18 @@ Resposta:
 Após identificar o agente, o Hub de Saúde delega a tarefa de entrega:
 
 ```dial
-COMMAND TO AGENT "TransportAgentA" TASK "Delivery" DETAILS { "pickup_location": "Pharmacy X", "delivery_location": "Hospital Y", "deadline": "2024-11-24 14:00" }
+COMMAND TO AGENT "TransportAgentA" 
+TASK "Delivery" 
+DETAILS { "pickup_location": "Pharmacy X", "delivery_location": "Hospital Y", "deadline": "2024-11-24 14:00" }
 ```
 
 Resposta do agente via MQTT:
 
 ```json
-{ "AgentID": "TransportAgentA", "Status": "Accepted", "TaskID": "12345" }
+{
+    "AgentID": "TransportAgentA",
+    "Status": "Accepted", "TaskID": "12345"
+}
 ```
 
 ## Consulta de Ontologias
@@ -92,13 +111,24 @@ Resposta do agente via MQTT:
 O Hub de Logística consulta a LogisticsOntology para obter relações entre "veículo" e "carga":
 
 ```dial
-QUERY ONTOLOGY "LogisticsOntology" WHERE SUBJECT = "Vehicle" AND RELATION = "CanCarry" RETURN ["Object", "Capacity"]
+QUERY ONTOLOGY "LogisticsOntology" 
+WHERE SUBJECT = "Vehicle" AND RELATION = "CanCarry" 
+RETURN ["Object", "Capacity"]
 ```
 
 Resposta da ontologia:
 
 ```json
-[ { "Object": "SmallPackage", "Capacity": "20kg" }, { "Object": "LargeCargo", "Capacity": "1000kg" } ]
+[
+    {
+        "Object": "SmallPackage",
+        "Capacity": "20kg"
+    },
+    {
+        "Object": "LargeCargo",
+        "Capacity": "1000kg"
+    }
+]
 
 ```
 
