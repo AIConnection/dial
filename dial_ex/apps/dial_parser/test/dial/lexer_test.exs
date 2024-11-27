@@ -13,7 +13,7 @@ defmodule Dial.LexerTest do
   test "dial lexer to COMMAND" do
     code = ~c"""
     COMMAND AGENT "agent_test-1"
-      HUB ["hub-1", "hub-2"]
+      IN HUB ["hub-1", "hub-2"]
       TASK "task_test-1"
       DETAIL { "pickup_location": "Pharmacy X", "delivery_location": "Hospital Y", "deadline": "2024-11-24 14:00" }
     """
@@ -22,6 +22,7 @@ defmodule Dial.LexerTest do
       {:command, 1},
       {:type, 1, :agent},
       {:id, 1, ~c"\"agent_test-1\""},
+      {:in, 2},
       {:type, 2, :hub},
       {:ids, 2, ~c"[\"hub-1\", \"hub-2\"]"},
       {:type, 3, :task},
@@ -54,10 +55,10 @@ defmodule Dial.LexerTest do
   test "dial lexer to DEFINE AGENT" do
     code = ~c"""
     DEFINE AGENT "agent_test-1"
-    # COMMENT here...
-           HUB "HubA"
-           CAPABILITY ["Capability1", "Capability2"]
+           IN HUB "HubA"
+      # COMMENT here...
            ONTOLOGY ["OntologyA"]
+           CAPABILITY ["Capability1", "Capability2"]
       # COMMENT here...
            TOPIC "agent/AgentA"
     """
@@ -66,12 +67,13 @@ defmodule Dial.LexerTest do
       {:define, 1},
       {:type, 1, :agent},
       {:id, 1, ~c"\"agent_test-1\""},
-      {:type, 3, :hub},
-      {:id, 3, ~c"\"HubA\""},
-      {:capability, 4},
-      {:ids, 4, ~c"[\"Capability1\", \"Capability2\"]"},
-      {:ontology, 5},
-      {:ids, 5, ~c"[\"OntologyA\"]"},
+      {:in, 2},
+      {:type, 2, :hub},
+      {:id, 2, ~c"\"HubA\""},
+      {:ontology, 4},
+      {:ids, 4, ~c"[\"OntologyA\"]"},
+      {:capability, 5},
+      {:ids, 5, ~c"[\"Capability1\", \"Capability2\"]"},
       {:topic, 7},
       {:id, 7, ~c"\"agent/AgentA\""}
     ]

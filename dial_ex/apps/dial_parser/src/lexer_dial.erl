@@ -12,7 +12,7 @@
 -export([format_error/1]).
 
 %% User code. This is placed here to allow extra attributes.
--file("src/lexer_dial.xrl", 61).
+-file("src/dial/lexer_dial.xrl", 61).
 
 -export([reserved_word/1]).
 
@@ -33,6 +33,7 @@
     return, 
     detail,
     contain,
+    in,
     help
 ]).
 
@@ -400,7 +401,7 @@ tab_size() -> 8.
 %% return signal either an unrecognised character or end of current
 %% input.
 
--file("src/lexer_dial.erl", 368).
+-file("src/lexer_dial.erl", 369).
 yystate() -> 37.
 
 yystate(52, [34|Ics], Line, Col, Tlen, Action, Alen) ->
@@ -1062,7 +1063,7 @@ yyaction(17, _, _, _, _) ->
 yyaction(_, _, _, _, _) -> error.
 
 -compile({inline,yyaction_0/2}).
--file("src/lexer_dial.xrl", 18).
+-file("src/dial/lexer_dial.xrl", 18).
 yyaction_0(TokenChars, TokenLine) ->
      Atom = list_to_existing_atom (string : to_lower (TokenChars)),
      { token, case reserved_word (Atom) of
@@ -1074,87 +1075,87 @@ yyaction_0(TokenChars, TokenLine) ->
      end } .
 
 -compile({inline,yyaction_1/2}).
--file("src/lexer_dial.xrl", 27).
+-file("src/dial/lexer_dial.xrl", 27).
 yyaction_1(TokenChars, TokenLine) ->
      { token, { details, TokenLine, TokenChars } } .
 
 -compile({inline,yyaction_2/2}).
--file("src/lexer_dial.xrl", 29).
+-file("src/dial/lexer_dial.xrl", 29).
 yyaction_2(TokenChars, TokenLine) ->
      { token, { ids, TokenLine, TokenChars } } .
 
 -compile({inline,yyaction_3/2}).
--file("src/lexer_dial.xrl", 30).
+-file("src/dial/lexer_dial.xrl", 30).
 yyaction_3(TokenChars, TokenLine) ->
      { token, { id, TokenLine, TokenChars } } .
 
 -compile({inline,yyaction_4/2}).
--file("src/lexer_dial.xrl", 33).
+-file("src/dial/lexer_dial.xrl", 33).
 yyaction_4(TokenChars, TokenLine) ->
      { token, { word, TokenLine, TokenChars } } .
 
 -compile({inline,yyaction_5/2}).
--file("src/lexer_dial.xrl", 35).
+-file("src/dial/lexer_dial.xrl", 35).
 yyaction_5(TokenChars, TokenLine) ->
      { token, { float, TokenLine, list_to_float (TokenChars) } } .
 
 -compile({inline,yyaction_6/2}).
--file("src/lexer_dial.xrl", 38).
+-file("src/dial/lexer_dial.xrl", 38).
 yyaction_6(TokenChars, TokenLine) ->
      { token, { integer, TokenLine, list_to_integer (TokenChars) } } .
 
 -compile({inline,yyaction_7/1}).
--file("src/lexer_dial.xrl", 41).
+-file("src/dial/lexer_dial.xrl", 41).
 yyaction_7(TokenLine) ->
      { token, { '==', TokenLine } } .
 
 -compile({inline,yyaction_8/1}).
--file("src/lexer_dial.xrl", 42).
+-file("src/dial/lexer_dial.xrl", 42).
 yyaction_8(TokenLine) ->
      { token, { '/=', TokenLine } } .
 
 -compile({inline,yyaction_9/1}).
--file("src/lexer_dial.xrl", 43).
+-file("src/dial/lexer_dial.xrl", 43).
 yyaction_9(TokenLine) ->
      { token, { '>', TokenLine } } .
 
 -compile({inline,yyaction_10/1}).
--file("src/lexer_dial.xrl", 44).
+-file("src/dial/lexer_dial.xrl", 44).
 yyaction_10(TokenLine) ->
      { token, { '<', TokenLine } } .
 
 -compile({inline,yyaction_11/1}).
--file("src/lexer_dial.xrl", 45).
+-file("src/dial/lexer_dial.xrl", 45).
 yyaction_11(TokenLine) ->
      { token, { '>=', TokenLine } } .
 
 -compile({inline,yyaction_12/1}).
--file("src/lexer_dial.xrl", 46).
+-file("src/dial/lexer_dial.xrl", 46).
 yyaction_12(TokenLine) ->
      { token, { '<=', TokenLine } } .
 
 -compile({inline,yyaction_13/1}).
--file("src/lexer_dial.xrl", 47).
+-file("src/dial/lexer_dial.xrl", 47).
 yyaction_13(TokenLine) ->
      { token, { 'and', TokenLine } } .
 
 -compile({inline,yyaction_14/1}).
--file("src/lexer_dial.xrl", 48).
+-file("src/dial/lexer_dial.xrl", 48).
 yyaction_14(TokenLine) ->
      { token, { 'or', TokenLine } } .
 
 -compile({inline,yyaction_15/0}).
--file("src/lexer_dial.xrl", 51).
+-file("src/dial/lexer_dial.xrl", 51).
 yyaction_15() ->
      skip_token .
 
 -compile({inline,yyaction_16/0}).
--file("src/lexer_dial.xrl", 54).
+-file("src/dial/lexer_dial.xrl", 54).
 yyaction_16() ->
      skip_token .
 
 -compile({inline,yyaction_17/0}).
--file("src/lexer_dial.xrl", 57).
+-file("src/dial/lexer_dial.xrl", 57).
 yyaction_17() ->
      skip_token .
 -file("d:/Apps/Erlang OTP/lib/parsetools-2.6/include/leexinc.hrl", 344).

@@ -79,6 +79,7 @@ Erlang code.
     return, 
     detail,
     contain,
+    in,
     help
 ]).
 
