@@ -1,5 +1,5 @@
 Nonterminals expr in_term val clause bool.
-Terminals define query command task detail details type where comp in prop id ids cond integer float.
+Terminals define query command task detail details type where comp in prop id ids cond int float.
 Rootsymbol expr.
 
 expr -> define type id in_term                 : {def, '$2', '$3', '$4'}.
@@ -14,7 +14,7 @@ clause -> prop comp val bool : {where, '$1', '$2', '$3', '$4'}.
 
 bool -> cond clause : {'$1', '$2'}.
 
-val -> id      : '$1'.
-val -> ids     : '$1'.
-val -> integer : '$1'.
-val -> float   : '$1'.
+val -> id    : '$1'.
+val -> ids   : '$1'.
+val -> int   : '$1'.
+val -> float : '$1'.

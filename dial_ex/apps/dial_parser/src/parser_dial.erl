@@ -335,7 +335,7 @@ yeccpars2_9(S, 'id', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 12, Ss, Stack, T, Ts, Tzr);
 yeccpars2_9(S, 'ids', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 13, Ss, Stack, T, Ts, Tzr);
-yeccpars2_9(S, 'integer', Ss, Stack, T, Ts, Tzr) ->
+yeccpars2_9(S, 'int', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 14, Ss, Stack, T, Ts, Tzr);
 yeccpars2_9(_, _, _, _, T, _, _) ->
  yeccerror(T).
@@ -536,7 +536,7 @@ yeccpars2_10_(__Stack0) ->
 yeccpars2_11_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
-                 ___1
+               ___1
   end | __Stack].
 
 -compile({inline,yeccpars2_12_/1}).
@@ -546,7 +546,7 @@ yeccpars2_11_(__Stack0) ->
 yeccpars2_12_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
-                 ___1
+               ___1
   end | __Stack].
 
 -compile({inline,yeccpars2_13_/1}).
@@ -556,7 +556,7 @@ yeccpars2_12_(__Stack0) ->
 yeccpars2_13_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
-                 ___1
+               ___1
   end | __Stack].
 
 -compile({inline,yeccpars2_14_/1}).
@@ -566,7 +566,7 @@ yeccpars2_13_(__Stack0) ->
 yeccpars2_14_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
-                 ___1
+               ___1
   end | __Stack].
 
 -compile({inline,yeccpars2_15_/1}).

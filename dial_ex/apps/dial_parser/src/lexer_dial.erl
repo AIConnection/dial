@@ -1266,7 +1266,7 @@ yyaction_0(TokenChars, TokenLine) ->
 -compile({inline,yyaction_1/2}).
 -file("src/dial/lexer_dial.xrl", 22).
 yyaction_1(TokenChars, TokenLine) ->
-     { token, { integer, TokenLine, list_to_integer (TokenChars) } } .
+     { token, { int, TokenLine, list_to_integer (TokenChars) } } .
 
 -compile({inline,yyaction_2/1}).
 -file("src/dial/lexer_dial.xrl", 25).

@@ -21,7 +21,7 @@ Rules.
 {D}+\.{D}+((E|e)(\+|\-)?{D}+)?      : {token,{float,TokenLine,list_to_float(TokenChars)}}.
 
 % Integers
-{D}+	                            : {token, {integer, TokenLine, list_to_integer(TokenChars)}}.
+{D}+	                            : {token, {int, TokenLine, list_to_integer(TokenChars)}}.
 
 % Expressions
 CONTAIN|=:=                         : {token, {comp, TokenLine, 'lists:member'}}.

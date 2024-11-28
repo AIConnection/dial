@@ -44,7 +44,7 @@ defmodule Dial.ParserTest do
             {{:cond, 4, :or},
              {:where, {:prop, 4, ~c"topic"}, {:comp, 4, :"/="}, {:id, 4, ~c"\"topic_test-01\""},
               {{:cond, 5, :and},
-               {:where, {:prop, 5, ~c"prop_test"}, {:comp, 5, :>=}, {:integer, 5, 99},
+               {:where, {:prop, 5, ~c"prop_test"}, {:comp, 5, :>=}, {:int, 5, 99},
                 {{:cond, 6, :and},
                  {:where, {:prop, 6, ~c"prop_test_2"}, {:comp, 6, :>=}, {:float, 6, 99.88}}}}}}}}}
         }
