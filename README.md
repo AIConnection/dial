@@ -88,9 +88,9 @@ Resposta do Serviço de Registro Global:
 Após descobrir o Hub de Logística, o Hub de Saúde consulta para identificar agentes disponíveis:
 
 ```dial
-SELECT AGENT 
+QUERY AGENT 
 IN HUB "LogisticsHub" 
-WHERE STATUS = "Available" AND CAPABILITIES CONTAINS "Transport" 
+WHERE status = "Available" AND capability CONTAINS "Transport" 
 RETURN ["AgentID", "MQTT_TOPIC"]
 ```
 
