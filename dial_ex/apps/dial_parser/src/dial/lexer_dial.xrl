@@ -13,8 +13,26 @@ LB = [\n{|{|{\n].
 RB = [\n}|}|}\n].
 CM = [,].
 CL = [:].
+EQUAL = ]
 
 Rules.
+
+% Floats
+{D}+\.{D}+((E|e)(\+|\-)?{D}+)?      : {token,{float,TokenLine,list_to_float(TokenChars)}}.
+
+% Integers
+{D}+	                            : {token, {integer, TokenLine, list_to_integer(TokenChars)}}.
+
+% Expressions
+CONTAIN|=:=                         : {token, {comp, TokenLine, 'lists:member'}}.
+EQUAL|==                            : {token, {comp, TokenLine, '=='}}.
+NOT_EQUAL|!==                       : {token, {comp, TokenLine, '/='}}.
+GT|>                                : {token, {comp, TokenLine, '>'}}.
+LT|<                                : {token, {comp, TokenLine, '<'}}.
+GTE|>=                              : {token, {comp, TokenLine, '>='}}.
+LTE|<=                              : {token, {comp, TokenLine, '<='}}.
+AND|&&                              : {token, {'cond', TokenLine, 'and'}}.
+OR|\|\|                             : {token, {'cond', TokenLine, 'or'}}.
 
 % DIAL tokens
 {U}+ : Atom = list_to_existing_atom(string:to_lower(TokenChars)),
@@ -32,22 +50,7 @@ Rules.
 \".*\"                         : {token, {id, TokenLine, TokenChars}}.
 
 % Alphabet
-{A}+                                : {token, {word, TokenLine, TokenChars}}.
-% Floats
-{D}+\.{D}+((E|e)(\+|\-)?{D}+)?      : {token,{float,TokenLine,list_to_float(TokenChars)}}.
-
-% Integers
-{D}+	                            : {token, {integer, TokenLine, list_to_integer(TokenChars)}}.
-
-% Expressions
-EQUALS|==                           : {token, {'==', TokenLine}}.
-NOT_EQUALS|!==                      : {token, {'/=', TokenLine}}.
-GT|>                                : {token, {'>', TokenLine}}.
-LT|<                                : {token, {'<', TokenLine}}.
-GTE|<=                              : {token, {'>=', TokenLine}}.
-LTE|<=                              : {token, {'<=', TokenLine}}.
-AND|&&                              : {token, {'and', TokenLine}}.
-OR|\|\|                             : {token, {'or', TokenLine}}.
+{A}+                                : {token, {prop, TokenLine, TokenChars}}.
 
 % Spaces
 {WS}+		                        : skip_token.

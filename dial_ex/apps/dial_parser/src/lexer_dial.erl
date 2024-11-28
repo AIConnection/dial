@@ -12,7 +12,7 @@
 -export([format_error/1]).
 
 %% User code. This is placed here to allow extra attributes.
--file("src/dial/lexer_dial.xrl", 61).
+-file("src/dial/lexer_dial.xrl", 64).
 
 -export([reserved_word/1]).
 
@@ -402,614 +402,808 @@ tab_size() -> 8.
 %% input.
 
 -file("src/lexer_dial.erl", 369).
-yystate() -> 37.
+yystate() -> 65.
 
-yystate(52, [34|Ics], Line, Col, Tlen, Action, Alen) ->
-    yystate(36, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(52, Ics, Line, Col, Tlen, Action, Alen) ->
-    {Action,Alen,Tlen,Ics,Line,Col,52};
-yystate(51, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 48, C =< 57 ->
-    yystate(39, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(68, [95|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(68, [84|Ics], Line, Col, Tlen, _, _) ->
+    yystate(64, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(68, [64|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(68, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(68, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 83 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(68, [C|Ics], Line, Col, Tlen, _, _) when C >= 85, C =< 90 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(68, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(68, Ics, Line, Col, Tlen, _, _) ->
+    {11,Tlen,Ics,Line,Col,68};
+yystate(67, [37|Ics], Line, Col, Tlen, _, _) ->
+    yystate(31, Ics, Line, Col, Tlen+1, 16, Tlen);
+yystate(67, [10|Ics], Line, _, Tlen, _, _) ->
+    yystate(67, Ics, Line+1, 1, Tlen+1, 16, Tlen);
+yystate(67, [C|Ics], Line, Col, Tlen, _, _) when C >= 0, C =< 9 ->
+    yystate(67, Ics, Line, Col, Tlen+1, 16, Tlen);
+yystate(67, [C|Ics], Line, Col, Tlen, _, _) when C >= 11, C =< 32 ->
+    yystate(67, Ics, Line, Col, Tlen+1, 16, Tlen);
+yystate(67, Ics, Line, Col, Tlen, _, _) ->
+    {16,Tlen,Ics,Line,Col,67};
+yystate(66, [95|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(66, [78|Ics], Line, Col, Tlen, _, _) ->
+    yystate(68, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(66, [64|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(66, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(66, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 77 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(66, [C|Ics], Line, Col, Tlen, _, _) when C >= 79, C =< 90 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(66, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(66, Ics, Line, Col, Tlen, _, _) ->
+    {11,Tlen,Ics,Line,Col,66};
+yystate(65, [124|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(61, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(65, [123|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(53, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(65, [95|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(45, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(65, [91|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(41, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(65, [79|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(25, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(65, [78|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(17, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(65, [77|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(48, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(65, [76|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(18, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(65, [71|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(30, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(65, [70|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(48, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(65, [69|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(42, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(65, [68|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(48, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(65, [67|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(62, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(65, [66|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(48, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(65, [65|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(44, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(65, [64|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(45, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(65, [62|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(32, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(65, [61|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(24, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(65, [60|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(8, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(65, [38|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(23, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(65, [37|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(31, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(65, [35|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(35, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(65, [34|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(47, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(65, [33|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(51, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(65, [32|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(63, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(65, [13|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(63, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(65, [11|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(67, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(65, [12|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(67, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(65, [9|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(63, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(65, [10|Ics], Line, _, Tlen, Action, Alen) ->
+    yystate(63, Ics, Line+1, 1, Tlen+1, Action, Alen);
+yystate(65, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 0, C =< 8 ->
+    yystate(67, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(65, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 14, C =< 31 ->
+    yystate(67, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(65, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 48, C =< 57 ->
+    yystate(0, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(65, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 72, C =< 75 ->
+    yystate(48, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(65, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 80, C =< 90 ->
+    yystate(48, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(65, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 97, C =< 122 ->
+    yystate(45, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(65, Ics, Line, Col, Tlen, Action, Alen) ->
+    {Action,Alen,Tlen,Ics,Line,Col,65};
+yystate(64, [95|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(64, [65|Ics], Line, Col, Tlen, _, _) ->
+    yystate(60, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(64, [64|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(64, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(64, [C|Ics], Line, Col, Tlen, _, _) when C >= 66, C =< 90 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(64, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(64, Ics, Line, Col, Tlen, _, _) ->
+    {11,Tlen,Ics,Line,Col,64};
+yystate(63, [37|Ics], Line, Col, Tlen, _, _) ->
+    yystate(31, Ics, Line, Col, Tlen+1, 16, Tlen);
+yystate(63, [32|Ics], Line, Col, Tlen, _, _) ->
+    yystate(63, Ics, Line, Col, Tlen+1, 16, Tlen);
+yystate(63, [13|Ics], Line, Col, Tlen, _, _) ->
+    yystate(63, Ics, Line, Col, Tlen+1, 16, Tlen);
+yystate(63, [11|Ics], Line, Col, Tlen, _, _) ->
+    yystate(67, Ics, Line, Col, Tlen+1, 16, Tlen);
+yystate(63, [12|Ics], Line, Col, Tlen, _, _) ->
+    yystate(67, Ics, Line, Col, Tlen+1, 16, Tlen);
+yystate(63, [9|Ics], Line, Col, Tlen, _, _) ->
+    yystate(63, Ics, Line, Col, Tlen+1, 16, Tlen);
+yystate(63, [10|Ics], Line, _, Tlen, _, _) ->
+    yystate(63, Ics, Line+1, 1, Tlen+1, 16, Tlen);
+yystate(63, [C|Ics], Line, Col, Tlen, _, _) when C >= 0, C =< 8 ->
+    yystate(67, Ics, Line, Col, Tlen+1, 16, Tlen);
+yystate(63, [C|Ics], Line, Col, Tlen, _, _) when C >= 14, C =< 31 ->
+    yystate(67, Ics, Line, Col, Tlen+1, 16, Tlen);
+yystate(63, Ics, Line, Col, Tlen, _, _) ->
+    {16,Tlen,Ics,Line,Col,63};
+yystate(62, [95|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(62, [79|Ics], Line, Col, Tlen, _, _) ->
+    yystate(66, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(62, [64|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(62, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(62, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 78 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(62, [C|Ics], Line, Col, Tlen, _, _) when C >= 80, C =< 90 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(62, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(62, Ics, Line, Col, Tlen, _, _) ->
+    {11,Tlen,Ics,Line,Col,62};
+yystate(61, [124|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(57, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(61, Ics, Line, Col, Tlen, Action, Alen) ->
+    {Action,Alen,Tlen,Ics,Line,Col,61};
+yystate(60, [95|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(60, [73|Ics], Line, Col, Tlen, _, _) ->
+    yystate(56, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(60, [64|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(60, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(60, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 72 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(60, [C|Ics], Line, Col, Tlen, _, _) when C >= 74, C =< 90 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(60, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(60, Ics, Line, Col, Tlen, _, _) ->
+    {11,Tlen,Ics,Line,Col,60};
+yystate(59, Ics, Line, Col, Tlen, _, _) ->
+    {4,Tlen,Ics,Line,Col};
+yystate(58, [95|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 3, Tlen);
+yystate(58, [64|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 3, Tlen);
+yystate(58, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 3, Tlen);
+yystate(58, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 90 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 3, Tlen);
+yystate(58, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 3, Tlen);
+yystate(58, Ics, Line, Col, Tlen, _, _) ->
+    {3,Tlen,Ics,Line,Col,58};
+yystate(57, Ics, Line, Col, Tlen, _, _) ->
+    {10,Tlen,Ics,Line,Col};
+yystate(56, [95|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(56, [78|Ics], Line, Col, Tlen, _, _) ->
+    yystate(52, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(56, [64|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(56, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(56, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 77 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(56, [C|Ics], Line, Col, Tlen, _, _) when C >= 79, C =< 90 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(56, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(56, Ics, Line, Col, Tlen, _, _) ->
+    {11,Tlen,Ics,Line,Col,56};
+yystate(55, [61|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(59, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(55, Ics, Line, Col, Tlen, Action, Alen) ->
+    {Action,Alen,Tlen,Ics,Line,Col,55};
+yystate(54, [95|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(54, [76|Ics], Line, Col, Tlen, _, _) ->
+    yystate(58, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(54, [64|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(54, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(54, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 75 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(54, [C|Ics], Line, Col, Tlen, _, _) when C >= 77, C =< 90 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(54, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(54, Ics, Line, Col, Tlen, _, _) ->
+    {11,Tlen,Ics,Line,Col,54};
+yystate(53, [125|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(49, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(53, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 0, C =< 9 ->
+    yystate(53, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(53, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 11, C =< 124 ->
+    yystate(53, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(53, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 126 ->
+    yystate(53, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(53, Ics, Line, Col, Tlen, Action, Alen) ->
+    {Action,Alen,Tlen,Ics,Line,Col,53};
+yystate(52, [95|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 2, Tlen);
+yystate(52, [64|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 2, Tlen);
+yystate(52, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 2, Tlen);
+yystate(52, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 90 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 2, Tlen);
+yystate(52, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 2, Tlen);
+yystate(52, Ics, Line, Col, Tlen, _, _) ->
+    {2,Tlen,Ics,Line,Col,52};
+yystate(51, [61|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(55, Ics, Line, Col, Tlen+1, Action, Alen);
 yystate(51, Ics, Line, Col, Tlen, Action, Alen) ->
     {Action,Alen,Tlen,Ics,Line,Col,51};
+yystate(50, [95|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(50, [65|Ics], Line, Col, Tlen, _, _) ->
+    yystate(54, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(50, [64|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(50, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(50, [C|Ics], Line, Col, Tlen, _, _) when C >= 66, C =< 90 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(50, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
 yystate(50, Ics, Line, Col, Tlen, _, _) ->
-    {7,Tlen,Ics,Line,Col};
-yystate(49, [95|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(49, [65|Ics], Line, Col, Tlen, _, _) ->
-    yystate(33, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(49, [64|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(49, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(49, [C|Ics], Line, Col, Tlen, _, _) when C >= 66, C =< 90 ->
-    yystate(27, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(49, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
+    {11,Tlen,Ics,Line,Col,50};
+yystate(49, [125|Ics], Line, Col, Tlen, _, _) ->
+    yystate(49, Ics, Line, Col, Tlen+1, 12, Tlen);
+yystate(49, [C|Ics], Line, Col, Tlen, _, _) when C >= 0, C =< 9 ->
+    yystate(53, Ics, Line, Col, Tlen+1, 12, Tlen);
+yystate(49, [C|Ics], Line, Col, Tlen, _, _) when C >= 11, C =< 124 ->
+    yystate(53, Ics, Line, Col, Tlen+1, 12, Tlen);
+yystate(49, [C|Ics], Line, Col, Tlen, _, _) when C >= 126 ->
+    yystate(53, Ics, Line, Col, Tlen+1, 12, Tlen);
 yystate(49, Ics, Line, Col, Tlen, _, _) ->
-    {0,Tlen,Ics,Line,Col,49};
+    {12,Tlen,Ics,Line,Col,49};
 yystate(48, [95|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
-yystate(48, [76|Ics], Line, Col, Tlen, _, _) ->
-    yystate(42, Ics, Line, Col, Tlen+1, 4, Tlen);
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
 yystate(48, [64|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
 yystate(48, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
-yystate(48, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 75 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
-yystate(48, [C|Ics], Line, Col, Tlen, _, _) when C >= 77, C =< 90 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(48, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 90 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 11, Tlen);
 yystate(48, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
 yystate(48, Ics, Line, Col, Tlen, _, _) ->
-    {4,Tlen,Ics,Line,Col,48};
-yystate(47, [95|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(47, [84|Ics], Line, Col, Tlen, _, _) ->
-    yystate(31, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(47, [64|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(47, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(47, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 83 ->
-    yystate(27, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(47, [C|Ics], Line, Col, Tlen, _, _) when C >= 85, C =< 90 ->
-    yystate(27, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(47, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(47, Ics, Line, Col, Tlen, _, _) ->
-    {0,Tlen,Ics,Line,Col,47};
-yystate(46, [34|Ics], Line, Col, Tlen, _, _) ->
-    yystate(46, Ics, Line, Col, Tlen+1, 3, Tlen);
-yystate(46, [C|Ics], Line, Col, Tlen, _, _) when C >= 0, C =< 9 ->
-    yystate(30, Ics, Line, Col, Tlen+1, 3, Tlen);
-yystate(46, [C|Ics], Line, Col, Tlen, _, _) when C >= 11, C =< 33 ->
-    yystate(30, Ics, Line, Col, Tlen+1, 3, Tlen);
-yystate(46, [C|Ics], Line, Col, Tlen, _, _) when C >= 35 ->
-    yystate(30, Ics, Line, Col, Tlen+1, 3, Tlen);
+    {11,Tlen,Ics,Line,Col,48};
+yystate(47, [34|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(43, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(47, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 0, C =< 9 ->
+    yystate(47, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(47, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 11, C =< 33 ->
+    yystate(47, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(47, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 35 ->
+    yystate(47, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(47, Ics, Line, Col, Tlen, Action, Alen) ->
+    {Action,Alen,Tlen,Ics,Line,Col,47};
+yystate(46, [95|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(46, [85|Ics], Line, Col, Tlen, _, _) ->
+    yystate(50, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(46, [64|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(46, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(46, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 84 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(46, [C|Ics], Line, Col, Tlen, _, _) when C >= 86, C =< 90 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(46, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
 yystate(46, Ics, Line, Col, Tlen, _, _) ->
-    {3,Tlen,Ics,Line,Col,46};
-yystate(45, [37|Ics], Line, Col, Tlen, _, _) ->
-    yystate(12, Ics, Line, Col, Tlen+1, 15, Tlen);
-yystate(45, [10|Ics], Line, _, Tlen, _, _) ->
-    yystate(45, Ics, Line+1, 1, Tlen+1, 15, Tlen);
-yystate(45, [C|Ics], Line, Col, Tlen, _, _) when C >= 0, C =< 9 ->
+    {11,Tlen,Ics,Line,Col,46};
+yystate(45, [95|Ics], Line, Col, Tlen, _, _) ->
     yystate(45, Ics, Line, Col, Tlen+1, 15, Tlen);
-yystate(45, [C|Ics], Line, Col, Tlen, _, _) when C >= 11, C =< 32 ->
+yystate(45, [64|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 15, Tlen);
+yystate(45, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 15, Tlen);
+yystate(45, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 90 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 15, Tlen);
+yystate(45, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
     yystate(45, Ics, Line, Col, Tlen+1, 15, Tlen);
 yystate(45, Ics, Line, Col, Tlen, _, _) ->
     {15,Tlen,Ics,Line,Col,45};
-yystate(44, [C|Ics], Line, Col, Tlen, _, _) when C >= 0, C =< 9 ->
-    yystate(44, Ics, Line, Col, Tlen+1, 16, Tlen);
-yystate(44, [C|Ics], Line, Col, Tlen, _, _) when C >= 11 ->
-    yystate(44, Ics, Line, Col, Tlen+1, 16, Tlen);
+yystate(44, [95|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(44, [78|Ics], Line, Col, Tlen, _, _) ->
+    yystate(40, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(44, [64|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(44, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(44, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 77 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(44, [C|Ics], Line, Col, Tlen, _, _) when C >= 79, C =< 90 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(44, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
 yystate(44, Ics, Line, Col, Tlen, _, _) ->
-    {16,Tlen,Ics,Line,Col,44};
-yystate(43, [95|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(43, [79|Ics], Line, Col, Tlen, _, _) ->
-    yystate(47, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(43, [64|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(43, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(43, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 78 ->
-    yystate(27, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(43, [C|Ics], Line, Col, Tlen, _, _) when C >= 80, C =< 90 ->
-    yystate(27, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(43, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
+    {11,Tlen,Ics,Line,Col,44};
+yystate(43, [34|Ics], Line, Col, Tlen, _, _) ->
+    yystate(43, Ics, Line, Col, Tlen+1, 14, Tlen);
+yystate(43, [C|Ics], Line, Col, Tlen, _, _) when C >= 0, C =< 9 ->
+    yystate(47, Ics, Line, Col, Tlen+1, 14, Tlen);
+yystate(43, [C|Ics], Line, Col, Tlen, _, _) when C >= 11, C =< 33 ->
+    yystate(47, Ics, Line, Col, Tlen+1, 14, Tlen);
+yystate(43, [C|Ics], Line, Col, Tlen, _, _) when C >= 35 ->
+    yystate(47, Ics, Line, Col, Tlen+1, 14, Tlen);
 yystate(43, Ics, Line, Col, Tlen, _, _) ->
-    {0,Tlen,Ics,Line,Col,43};
+    {14,Tlen,Ics,Line,Col,43};
 yystate(42, [95|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
-yystate(42, [83|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(42, [81|Ics], Line, Col, Tlen, _, _) ->
+    yystate(46, Ics, Line, Col, Tlen+1, 11, Tlen);
 yystate(42, [64|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
 yystate(42, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
-yystate(42, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 82 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
-yystate(42, [C|Ics], Line, Col, Tlen, _, _) when C >= 84, C =< 90 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(42, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 80 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(42, [C|Ics], Line, Col, Tlen, _, _) when C >= 82, C =< 90 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 11, Tlen);
 yystate(42, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
 yystate(42, Ics, Line, Col, Tlen, _, _) ->
-    {4,Tlen,Ics,Line,Col,42};
-yystate(41, [95|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(41, [85|Ics], Line, Col, Tlen, _, _) ->
-    yystate(49, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(41, [64|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(41, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(41, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 84 ->
-    yystate(27, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(41, [C|Ics], Line, Col, Tlen, _, _) when C >= 86, C =< 90 ->
-    yystate(27, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(41, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(41, Ics, Line, Col, Tlen, _, _) ->
-    {0,Tlen,Ics,Line,Col,41};
-yystate(40, [61|Ics], Line, Col, Tlen, _, _) ->
-    yystate(24, Ics, Line, Col, Tlen+1, 10, Tlen);
+    {11,Tlen,Ics,Line,Col,42};
+yystate(41, [34|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(37, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(41, Ics, Line, Col, Tlen, Action, Alen) ->
+    {Action,Alen,Tlen,Ics,Line,Col,41};
+yystate(40, [95|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(40, [68|Ics], Line, Col, Tlen, _, _) ->
+    yystate(36, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(40, [64|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(40, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(40, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 67 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(40, [C|Ics], Line, Col, Tlen, _, _) when C >= 69, C =< 90 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(40, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
 yystate(40, Ics, Line, Col, Tlen, _, _) ->
-    {10,Tlen,Ics,Line,Col,40};
-yystate(39, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
-    yystate(39, Ics, Line, Col, Tlen+1, 5, Tlen);
+    {11,Tlen,Ics,Line,Col,40};
+yystate(39, [C|Ics], Line, Col, Tlen, _, _) when C >= 0, C =< 9 ->
+    yystate(39, Ics, Line, Col, Tlen+1, 17, Tlen);
+yystate(39, [C|Ics], Line, Col, Tlen, _, _) when C >= 11 ->
+    yystate(39, Ics, Line, Col, Tlen+1, 17, Tlen);
 yystate(39, Ics, Line, Col, Tlen, _, _) ->
-    {5,Tlen,Ics,Line,Col,39};
+    {17,Tlen,Ics,Line,Col,39};
 yystate(38, [95|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
+    yystate(45, Ics, Line, Col, Tlen+1, 7, Tlen);
 yystate(38, [64|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
+    yystate(45, Ics, Line, Col, Tlen+1, 7, Tlen);
 yystate(38, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
+    yystate(45, Ics, Line, Col, Tlen+1, 7, Tlen);
 yystate(38, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 90 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
+    yystate(48, Ics, Line, Col, Tlen+1, 7, Tlen);
 yystate(38, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
+    yystate(45, Ics, Line, Col, Tlen+1, 7, Tlen);
 yystate(38, Ics, Line, Col, Tlen, _, _) ->
-    {4,Tlen,Ics,Line,Col,38};
-yystate(37, [124|Ics], Line, Col, Tlen, Action, Alen) ->
-    yystate(21, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(37, [123|Ics], Line, Col, Tlen, Action, Alen) ->
-    yystate(10, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(37, [95|Ics], Line, Col, Tlen, Action, Alen) ->
-    yystate(38, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(37, [91|Ics], Line, Col, Tlen, Action, Alen) ->
-    yystate(52, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(37, [79|Ics], Line, Col, Tlen, Action, Alen) ->
-    yystate(11, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(37, [78|Ics], Line, Col, Tlen, Action, Alen) ->
-    yystate(43, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(37, [77|Ics], Line, Col, Tlen, Action, Alen) ->
-    yystate(27, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(37, [76|Ics], Line, Col, Tlen, Action, Alen) ->
-    yystate(6, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(37, [71|Ics], Line, Col, Tlen, Action, Alen) ->
-    yystate(6, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(37, [70|Ics], Line, Col, Tlen, Action, Alen) ->
-    yystate(27, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(37, [69|Ics], Line, Col, Tlen, Action, Alen) ->
-    yystate(25, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(37, [65|Ics], Line, Col, Tlen, Action, Alen) ->
-    yystate(1, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(37, [64|Ics], Line, Col, Tlen, Action, Alen) ->
-    yystate(38, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(37, [62|Ics], Line, Col, Tlen, Action, Alen) ->
-    yystate(22, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(37, [61|Ics], Line, Col, Tlen, Action, Alen) ->
-    yystate(34, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(37, [60|Ics], Line, Col, Tlen, Action, Alen) ->
-    yystate(40, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(37, [38|Ics], Line, Col, Tlen, Action, Alen) ->
-    yystate(19, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(37, [37|Ics], Line, Col, Tlen, Action, Alen) ->
-    yystate(12, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(37, [35|Ics], Line, Col, Tlen, Action, Alen) ->
-    yystate(28, Ics, Line, Col, Tlen+1, Action, Alen);
+    {7,Tlen,Ics,Line,Col,38};
 yystate(37, [34|Ics], Line, Col, Tlen, Action, Alen) ->
-    yystate(30, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(37, [33|Ics], Line, Col, Tlen, Action, Alen) ->
-    yystate(18, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(37, [32|Ics], Line, Col, Tlen, Action, Alen) ->
-    yystate(29, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(37, [13|Ics], Line, Col, Tlen, Action, Alen) ->
-    yystate(29, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(37, [11|Ics], Line, Col, Tlen, Action, Alen) ->
-    yystate(45, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(37, [12|Ics], Line, Col, Tlen, Action, Alen) ->
-    yystate(45, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(37, [9|Ics], Line, Col, Tlen, Action, Alen) ->
-    yystate(29, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(37, [10|Ics], Line, _, Tlen, Action, Alen) ->
-    yystate(29, Ics, Line+1, 1, Tlen+1, Action, Alen);
-yystate(37, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 0, C =< 8 ->
-    yystate(45, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(37, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 14, C =< 31 ->
-    yystate(45, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(37, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 48, C =< 57 ->
-    yystate(8, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(37, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 66, C =< 68 ->
-    yystate(27, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(37, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 72, C =< 75 ->
-    yystate(27, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(37, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 80, C =< 90 ->
-    yystate(27, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(37, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 97, C =< 122 ->
-    yystate(38, Ics, Line, Col, Tlen+1, Action, Alen);
+    yystate(33, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(37, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 0, C =< 9 ->
+    yystate(37, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(37, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 11, C =< 33 ->
+    yystate(37, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(37, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 35 ->
+    yystate(37, Ics, Line, Col, Tlen+1, Action, Alen);
 yystate(37, Ics, Line, Col, Tlen, Action, Alen) ->
     {Action,Alen,Tlen,Ics,Line,Col,37};
-yystate(36, [34|Ics], Line, Col, Tlen, Action, Alen) ->
-    yystate(20, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(36, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 0, C =< 9 ->
-    yystate(36, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(36, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 11, C =< 33 ->
-    yystate(36, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(36, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 35 ->
-    yystate(36, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(36, Ics, Line, Col, Tlen, Action, Alen) ->
-    {Action,Alen,Tlen,Ics,Line,Col,36};
-yystate(35, [45|Ics], Line, Col, Tlen, Action, Alen) ->
-    yystate(51, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(35, [43|Ics], Line, Col, Tlen, Action, Alen) ->
-    yystate(51, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(35, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 48, C =< 57 ->
-    yystate(39, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(35, Ics, Line, Col, Tlen, Action, Alen) ->
-    {Action,Alen,Tlen,Ics,Line,Col,35};
-yystate(34, [61|Ics], Line, Col, Tlen, Action, Alen) ->
-    yystate(50, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(34, Ics, Line, Col, Tlen, Action, Alen) ->
-    {Action,Alen,Tlen,Ics,Line,Col,34};
-yystate(33, [95|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(33, [76|Ics], Line, Col, Tlen, _, _) ->
-    yystate(17, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(33, [64|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(33, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(33, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 75 ->
-    yystate(27, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(33, [C|Ics], Line, Col, Tlen, _, _) when C >= 77, C =< 90 ->
-    yystate(27, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(33, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(33, Ics, Line, Col, Tlen, _, _) ->
-    {0,Tlen,Ics,Line,Col,33};
-yystate(32, [95|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
-yystate(32, [65|Ics], Line, Col, Tlen, _, _) ->
-    yystate(48, Ics, Line, Col, Tlen+1, 4, Tlen);
-yystate(32, [64|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
-yystate(32, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
-yystate(32, [C|Ics], Line, Col, Tlen, _, _) when C >= 66, C =< 90 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
-yystate(32, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
+yystate(36, [95|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 9, Tlen);
+yystate(36, [64|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 9, Tlen);
+yystate(36, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 9, Tlen);
+yystate(36, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 90 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 9, Tlen);
+yystate(36, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 9, Tlen);
+yystate(36, Ics, Line, Col, Tlen, _, _) ->
+    {9,Tlen,Ics,Line,Col,36};
+yystate(35, [35|Ics], Line, Col, Tlen, _, _) ->
+    yystate(35, Ics, Line, Col, Tlen+1, 17, Tlen);
+yystate(35, [C|Ics], Line, Col, Tlen, _, _) when C >= 0, C =< 9 ->
+    yystate(39, Ics, Line, Col, Tlen+1, 17, Tlen);
+yystate(35, [C|Ics], Line, Col, Tlen, _, _) when C >= 11, C =< 34 ->
+    yystate(39, Ics, Line, Col, Tlen+1, 17, Tlen);
+yystate(35, [C|Ics], Line, Col, Tlen, _, _) when C >= 36 ->
+    yystate(39, Ics, Line, Col, Tlen+1, 17, Tlen);
+yystate(35, Ics, Line, Col, Tlen, _, _) ->
+    {17,Tlen,Ics,Line,Col,35};
+yystate(34, [95|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 5, Tlen);
+yystate(34, [69|Ics], Line, Col, Tlen, _, _) ->
+    yystate(38, Ics, Line, Col, Tlen+1, 5, Tlen);
+yystate(34, [64|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 5, Tlen);
+yystate(34, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 5, Tlen);
+yystate(34, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 68 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 5, Tlen);
+yystate(34, [C|Ics], Line, Col, Tlen, _, _) when C >= 70, C =< 90 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 5, Tlen);
+yystate(34, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 5, Tlen);
+yystate(34, Ics, Line, Col, Tlen, _, _) ->
+    {5,Tlen,Ics,Line,Col,34};
+yystate(33, [93|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(29, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(33, [34|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(33, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(33, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 0, C =< 9 ->
+    yystate(37, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(33, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 11, C =< 33 ->
+    yystate(37, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(33, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 35, C =< 92 ->
+    yystate(37, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(33, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 94 ->
+    yystate(37, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(33, Ics, Line, Col, Tlen, Action, Alen) ->
+    {Action,Alen,Tlen,Ics,Line,Col,33};
+yystate(32, [61|Ics], Line, Col, Tlen, _, _) ->
+    yystate(28, Ics, Line, Col, Tlen+1, 5, Tlen);
 yystate(32, Ics, Line, Col, Tlen, _, _) ->
-    {4,Tlen,Ics,Line,Col,32};
-yystate(31, [95|Ics], Line, Col, Tlen, _, _) ->
-    yystate(15, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(31, [64|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(31, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(31, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 90 ->
-    yystate(27, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(31, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
+    {5,Tlen,Ics,Line,Col,32};
+yystate(31, [37|Ics], Line, Col, Tlen, _, _) ->
+    yystate(31, Ics, Line, Col, Tlen+1, 16, Tlen);
+yystate(31, [10|Ics], Line, _, Tlen, _, _) ->
+    yystate(67, Ics, Line+1, 1, Tlen+1, 16, Tlen);
+yystate(31, [C|Ics], Line, Col, Tlen, _, _) when C >= 0, C =< 9 ->
+    yystate(31, Ics, Line, Col, Tlen+1, 16, Tlen);
+yystate(31, [C|Ics], Line, Col, Tlen, _, _) when C >= 11, C =< 32 ->
+    yystate(31, Ics, Line, Col, Tlen+1, 16, Tlen);
+yystate(31, [C|Ics], Line, Col, Tlen, _, _) when C >= 33, C =< 36 ->
+    yystate(31, Ics, Line, Col, Tlen+1, 16, Tlen);
+yystate(31, [C|Ics], Line, Col, Tlen, _, _) when C >= 38 ->
+    yystate(31, Ics, Line, Col, Tlen+1, 16, Tlen);
 yystate(31, Ics, Line, Col, Tlen, _, _) ->
-    {0,Tlen,Ics,Line,Col,31};
-yystate(30, [34|Ics], Line, Col, Tlen, Action, Alen) ->
-    yystate(46, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(30, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 0, C =< 9 ->
-    yystate(30, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(30, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 11, C =< 33 ->
-    yystate(30, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(30, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 35 ->
-    yystate(30, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(30, Ics, Line, Col, Tlen, Action, Alen) ->
-    {Action,Alen,Tlen,Ics,Line,Col,30};
-yystate(29, [37|Ics], Line, Col, Tlen, _, _) ->
-    yystate(12, Ics, Line, Col, Tlen+1, 15, Tlen);
-yystate(29, [32|Ics], Line, Col, Tlen, _, _) ->
-    yystate(29, Ics, Line, Col, Tlen+1, 15, Tlen);
-yystate(29, [13|Ics], Line, Col, Tlen, _, _) ->
-    yystate(29, Ics, Line, Col, Tlen+1, 15, Tlen);
-yystate(29, [11|Ics], Line, Col, Tlen, _, _) ->
-    yystate(45, Ics, Line, Col, Tlen+1, 15, Tlen);
-yystate(29, [12|Ics], Line, Col, Tlen, _, _) ->
-    yystate(45, Ics, Line, Col, Tlen+1, 15, Tlen);
-yystate(29, [9|Ics], Line, Col, Tlen, _, _) ->
-    yystate(29, Ics, Line, Col, Tlen+1, 15, Tlen);
-yystate(29, [10|Ics], Line, _, Tlen, _, _) ->
-    yystate(29, Ics, Line+1, 1, Tlen+1, 15, Tlen);
-yystate(29, [C|Ics], Line, Col, Tlen, _, _) when C >= 0, C =< 8 ->
-    yystate(45, Ics, Line, Col, Tlen+1, 15, Tlen);
-yystate(29, [C|Ics], Line, Col, Tlen, _, _) when C >= 14, C =< 31 ->
-    yystate(45, Ics, Line, Col, Tlen+1, 15, Tlen);
+    {16,Tlen,Ics,Line,Col,31};
+yystate(30, [95|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(30, [84|Ics], Line, Col, Tlen, _, _) ->
+    yystate(34, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(30, [64|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(30, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(30, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 83 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(30, [C|Ics], Line, Col, Tlen, _, _) when C >= 85, C =< 90 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(30, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(30, Ics, Line, Col, Tlen, _, _) ->
+    {11,Tlen,Ics,Line,Col,30};
+yystate(29, [34|Ics], Line, Col, Tlen, _, _) ->
+    yystate(33, Ics, Line, Col, Tlen+1, 13, Tlen);
+yystate(29, [C|Ics], Line, Col, Tlen, _, _) when C >= 0, C =< 9 ->
+    yystate(37, Ics, Line, Col, Tlen+1, 13, Tlen);
+yystate(29, [C|Ics], Line, Col, Tlen, _, _) when C >= 11, C =< 33 ->
+    yystate(37, Ics, Line, Col, Tlen+1, 13, Tlen);
+yystate(29, [C|Ics], Line, Col, Tlen, _, _) when C >= 35 ->
+    yystate(37, Ics, Line, Col, Tlen+1, 13, Tlen);
 yystate(29, Ics, Line, Col, Tlen, _, _) ->
-    {15,Tlen,Ics,Line,Col,29};
-yystate(28, [35|Ics], Line, Col, Tlen, _, _) ->
-    yystate(28, Ics, Line, Col, Tlen+1, 16, Tlen);
-yystate(28, [C|Ics], Line, Col, Tlen, _, _) when C >= 0, C =< 9 ->
-    yystate(44, Ics, Line, Col, Tlen+1, 16, Tlen);
-yystate(28, [C|Ics], Line, Col, Tlen, _, _) when C >= 11, C =< 34 ->
-    yystate(44, Ics, Line, Col, Tlen+1, 16, Tlen);
-yystate(28, [C|Ics], Line, Col, Tlen, _, _) when C >= 36 ->
-    yystate(44, Ics, Line, Col, Tlen+1, 16, Tlen);
+    {13,Tlen,Ics,Line,Col,29};
 yystate(28, Ics, Line, Col, Tlen, _, _) ->
-    {16,Tlen,Ics,Line,Col,28};
-yystate(27, [95|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(27, [64|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(27, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(27, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 90 ->
-    yystate(27, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(27, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
+    {7,Tlen,Ics,Line,Col};
 yystate(27, Ics, Line, Col, Tlen, _, _) ->
-    {0,Tlen,Ics,Line,Col,27};
-yystate(26, [125|Ics], Line, Col, Tlen, _, _) ->
-    yystate(26, Ics, Line, Col, Tlen+1, 1, Tlen);
-yystate(26, [C|Ics], Line, Col, Tlen, _, _) when C >= 0, C =< 9 ->
-    yystate(10, Ics, Line, Col, Tlen+1, 1, Tlen);
-yystate(26, [C|Ics], Line, Col, Tlen, _, _) when C >= 11, C =< 124 ->
-    yystate(10, Ics, Line, Col, Tlen+1, 1, Tlen);
-yystate(26, [C|Ics], Line, Col, Tlen, _, _) when C >= 126 ->
-    yystate(10, Ics, Line, Col, Tlen+1, 1, Tlen);
-yystate(26, Ics, Line, Col, Tlen, _, _) ->
-    {1,Tlen,Ics,Line,Col,26};
-yystate(25, [95|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(25, [81|Ics], Line, Col, Tlen, _, _) ->
-    yystate(41, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(25, [64|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(25, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(25, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 80 ->
-    yystate(27, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(25, [C|Ics], Line, Col, Tlen, _, _) when C >= 82, C =< 90 ->
-    yystate(27, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(25, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(25, Ics, Line, Col, Tlen, _, _) ->
-    {0,Tlen,Ics,Line,Col,25};
-yystate(24, Ics, Line, Col, Tlen, _, _) ->
-    {11,Tlen,Ics,Line,Col};
-yystate(23, [101|Ics], Line, Col, Tlen, _, _) ->
-    yystate(35, Ics, Line, Col, Tlen+1, 5, Tlen);
-yystate(23, [69|Ics], Line, Col, Tlen, _, _) ->
-    yystate(35, Ics, Line, Col, Tlen+1, 5, Tlen);
-yystate(23, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
-    yystate(23, Ics, Line, Col, Tlen+1, 5, Tlen);
-yystate(23, Ics, Line, Col, Tlen, _, _) ->
-    {5,Tlen,Ics,Line,Col,23};
-yystate(22, Ics, Line, Col, Tlen, _, _) ->
     {9,Tlen,Ics,Line,Col};
-yystate(21, [124|Ics], Line, Col, Tlen, Action, Alen) ->
-    yystate(5, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(21, Ics, Line, Col, Tlen, Action, Alen) ->
-    {Action,Alen,Tlen,Ics,Line,Col,21};
-yystate(20, [93|Ics], Line, Col, Tlen, Action, Alen) ->
-    yystate(4, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(20, [34|Ics], Line, Col, Tlen, Action, Alen) ->
+yystate(26, [95|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 8, Tlen);
+yystate(26, [64|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 8, Tlen);
+yystate(26, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 8, Tlen);
+yystate(26, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 90 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 8, Tlen);
+yystate(26, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 8, Tlen);
+yystate(26, Ics, Line, Col, Tlen, _, _) ->
+    {8,Tlen,Ics,Line,Col,26};
+yystate(25, [95|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(25, [82|Ics], Line, Col, Tlen, _, _) ->
+    yystate(21, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(25, [64|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(25, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(25, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 81 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(25, [C|Ics], Line, Col, Tlen, _, _) when C >= 83, C =< 90 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(25, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(25, Ics, Line, Col, Tlen, _, _) ->
+    {11,Tlen,Ics,Line,Col,25};
+yystate(24, [61|Ics], Line, Col, Tlen, Action, Alen) ->
     yystate(20, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(20, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 0, C =< 9 ->
-    yystate(36, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(20, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 11, C =< 33 ->
-    yystate(36, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(20, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 35, C =< 92 ->
-    yystate(36, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(20, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 94 ->
-    yystate(36, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(20, Ics, Line, Col, Tlen, Action, Alen) ->
-    {Action,Alen,Tlen,Ics,Line,Col,20};
-yystate(19, [38|Ics], Line, Col, Tlen, Action, Alen) ->
-    yystate(3, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(24, [58|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(16, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(24, Ics, Line, Col, Tlen, Action, Alen) ->
+    {Action,Alen,Tlen,Ics,Line,Col,24};
+yystate(23, [38|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(27, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(23, Ics, Line, Col, Tlen, Action, Alen) ->
+    {Action,Alen,Tlen,Ics,Line,Col,23};
+yystate(22, [95|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 6, Tlen);
+yystate(22, [69|Ics], Line, Col, Tlen, _, _) ->
+    yystate(26, Ics, Line, Col, Tlen+1, 6, Tlen);
+yystate(22, [64|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 6, Tlen);
+yystate(22, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 6, Tlen);
+yystate(22, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 68 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 6, Tlen);
+yystate(22, [C|Ics], Line, Col, Tlen, _, _) when C >= 70, C =< 90 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 6, Tlen);
+yystate(22, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 6, Tlen);
+yystate(22, Ics, Line, Col, Tlen, _, _) ->
+    {6,Tlen,Ics,Line,Col,22};
+yystate(21, [95|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 10, Tlen);
+yystate(21, [64|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 10, Tlen);
+yystate(21, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 10, Tlen);
+yystate(21, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 90 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 10, Tlen);
+yystate(21, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 10, Tlen);
+yystate(21, Ics, Line, Col, Tlen, _, _) ->
+    {10,Tlen,Ics,Line,Col,21};
+yystate(20, Ics, Line, Col, Tlen, _, _) ->
+    {3,Tlen,Ics,Line,Col};
+yystate(19, [45|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(15, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(19, [43|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(15, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(19, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 48, C =< 57 ->
+    yystate(11, Ics, Line, Col, Tlen+1, Action, Alen);
 yystate(19, Ics, Line, Col, Tlen, Action, Alen) ->
     {Action,Alen,Tlen,Ics,Line,Col,19};
-yystate(18, [61|Ics], Line, Col, Tlen, Action, Alen) ->
-    yystate(2, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(18, Ics, Line, Col, Tlen, Action, Alen) ->
-    {Action,Alen,Tlen,Ics,Line,Col,18};
+yystate(18, [95|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(18, [84|Ics], Line, Col, Tlen, _, _) ->
+    yystate(22, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(18, [64|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(18, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(18, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 83 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(18, [C|Ics], Line, Col, Tlen, _, _) when C >= 85, C =< 90 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(18, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(18, Ics, Line, Col, Tlen, _, _) ->
+    {11,Tlen,Ics,Line,Col,18};
 yystate(17, [95|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(17, [83|Ics], Line, Col, Tlen, _, _) ->
-    yystate(27, Ics, Line, Col, Tlen+1, 0, Tlen);
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(17, [79|Ics], Line, Col, Tlen, _, _) ->
+    yystate(13, Ics, Line, Col, Tlen+1, 11, Tlen);
 yystate(17, [64|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
 yystate(17, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(17, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 82 ->
-    yystate(27, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(17, [C|Ics], Line, Col, Tlen, _, _) when C >= 84, C =< 90 ->
-    yystate(27, Ics, Line, Col, Tlen+1, 0, Tlen);
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(17, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 78 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(17, [C|Ics], Line, Col, Tlen, _, _) when C >= 80, C =< 90 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 11, Tlen);
 yystate(17, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
 yystate(17, Ics, Line, Col, Tlen, _, _) ->
-    {0,Tlen,Ics,Line,Col,17};
-yystate(16, [95|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
-yystate(16, [85|Ics], Line, Col, Tlen, _, _) ->
-    yystate(32, Ics, Line, Col, Tlen+1, 4, Tlen);
-yystate(16, [64|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
-yystate(16, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
-yystate(16, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 84 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
-yystate(16, [C|Ics], Line, Col, Tlen, _, _) when C >= 86, C =< 90 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
-yystate(16, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
-yystate(16, Ics, Line, Col, Tlen, _, _) ->
-    {4,Tlen,Ics,Line,Col,16};
-yystate(15, [95|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
-yystate(15, [69|Ics], Line, Col, Tlen, _, _) ->
-    yystate(0, Ics, Line, Col, Tlen+1, 4, Tlen);
-yystate(15, [64|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
-yystate(15, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
-yystate(15, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 68 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
-yystate(15, [C|Ics], Line, Col, Tlen, _, _) when C >= 70, C =< 90 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
-yystate(15, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
-yystate(15, Ics, Line, Col, Tlen, _, _) ->
-    {4,Tlen,Ics,Line,Col,15};
+    {11,Tlen,Ics,Line,Col,17};
+yystate(16, [61|Ics], Line, Col, Tlen, Action, Alen) ->
+    yystate(12, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(16, Ics, Line, Col, Tlen, Action, Alen) ->
+    {Action,Alen,Tlen,Ics,Line,Col,16};
+yystate(15, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 48, C =< 57 ->
+    yystate(11, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(15, Ics, Line, Col, Tlen, Action, Alen) ->
+    {Action,Alen,Tlen,Ics,Line,Col,15};
 yystate(14, [95|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(14, [68|Ics], Line, Col, Tlen, _, _) ->
-    yystate(27, Ics, Line, Col, Tlen+1, 0, Tlen);
+    yystate(45, Ics, Line, Col, Tlen+1, 4, Tlen);
 yystate(14, [64|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
+    yystate(45, Ics, Line, Col, Tlen+1, 4, Tlen);
 yystate(14, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(14, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 67 ->
-    yystate(27, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(14, [C|Ics], Line, Col, Tlen, _, _) when C >= 69, C =< 90 ->
-    yystate(27, Ics, Line, Col, Tlen+1, 0, Tlen);
+    yystate(45, Ics, Line, Col, Tlen+1, 4, Tlen);
+yystate(14, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 90 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 4, Tlen);
 yystate(14, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
+    yystate(45, Ics, Line, Col, Tlen+1, 4, Tlen);
 yystate(14, Ics, Line, Col, Tlen, _, _) ->
-    {0,Tlen,Ics,Line,Col,14};
+    {4,Tlen,Ics,Line,Col,14};
+yystate(13, [95|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(13, [84|Ics], Line, Col, Tlen, _, _) ->
+    yystate(9, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(13, [64|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(13, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(13, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 83 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(13, [C|Ics], Line, Col, Tlen, _, _) when C >= 85, C =< 90 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(13, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
 yystate(13, Ics, Line, Col, Tlen, _, _) ->
-    {8,Tlen,Ics,Line,Col};
-yystate(12, [37|Ics], Line, Col, Tlen, _, _) ->
-    yystate(12, Ics, Line, Col, Tlen+1, 15, Tlen);
-yystate(12, [10|Ics], Line, _, Tlen, _, _) ->
-    yystate(45, Ics, Line+1, 1, Tlen+1, 15, Tlen);
-yystate(12, [C|Ics], Line, Col, Tlen, _, _) when C >= 0, C =< 9 ->
-    yystate(12, Ics, Line, Col, Tlen+1, 15, Tlen);
-yystate(12, [C|Ics], Line, Col, Tlen, _, _) when C >= 11, C =< 32 ->
-    yystate(12, Ics, Line, Col, Tlen+1, 15, Tlen);
-yystate(12, [C|Ics], Line, Col, Tlen, _, _) when C >= 33, C =< 36 ->
-    yystate(12, Ics, Line, Col, Tlen+1, 15, Tlen);
-yystate(12, [C|Ics], Line, Col, Tlen, _, _) when C >= 38 ->
-    yystate(12, Ics, Line, Col, Tlen+1, 15, Tlen);
+    {11,Tlen,Ics,Line,Col,13};
 yystate(12, Ics, Line, Col, Tlen, _, _) ->
-    {15,Tlen,Ics,Line,Col,12};
-yystate(11, [95|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(11, [82|Ics], Line, Col, Tlen, _, _) ->
-    yystate(27, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(11, [64|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
+    {2,Tlen,Ics,Line,Col};
 yystate(11, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(11, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 81 ->
-    yystate(27, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(11, [C|Ics], Line, Col, Tlen, _, _) when C >= 83, C =< 90 ->
-    yystate(27, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(11, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
+    yystate(11, Ics, Line, Col, Tlen+1, 0, Tlen);
 yystate(11, Ics, Line, Col, Tlen, _, _) ->
     {0,Tlen,Ics,Line,Col,11};
-yystate(10, [125|Ics], Line, Col, Tlen, Action, Alen) ->
-    yystate(26, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(10, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 0, C =< 9 ->
-    yystate(10, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(10, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 11, C =< 124 ->
-    yystate(10, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(10, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 126 ->
-    yystate(10, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(10, Ics, Line, Col, Tlen, Action, Alen) ->
-    {Action,Alen,Tlen,Ics,Line,Col,10};
+yystate(10, [95|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 15, Tlen);
+yystate(10, [76|Ics], Line, Col, Tlen, _, _) ->
+    yystate(14, Ics, Line, Col, Tlen+1, 15, Tlen);
+yystate(10, [64|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 15, Tlen);
+yystate(10, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 15, Tlen);
+yystate(10, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 75 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 15, Tlen);
+yystate(10, [C|Ics], Line, Col, Tlen, _, _) when C >= 77, C =< 90 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 15, Tlen);
+yystate(10, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 15, Tlen);
+yystate(10, Ics, Line, Col, Tlen, _, _) ->
+    {15,Tlen,Ics,Line,Col,10};
 yystate(9, [95|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(9, [69|Ics], Line, Col, Tlen, _, _) ->
-    yystate(27, Ics, Line, Col, Tlen+1, 0, Tlen);
+    yystate(5, Ics, Line, Col, Tlen+1, 11, Tlen);
 yystate(9, [64|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
 yystate(9, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(9, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 68 ->
-    yystate(27, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(9, [C|Ics], Line, Col, Tlen, _, _) when C >= 70, C =< 90 ->
-    yystate(27, Ics, Line, Col, Tlen+1, 0, Tlen);
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
+yystate(9, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 90 ->
+    yystate(48, Ics, Line, Col, Tlen+1, 11, Tlen);
 yystate(9, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
+    yystate(45, Ics, Line, Col, Tlen+1, 11, Tlen);
 yystate(9, Ics, Line, Col, Tlen, _, _) ->
-    {0,Tlen,Ics,Line,Col,9};
-yystate(8, [95|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
-yystate(8, [64|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
-yystate(8, [46|Ics], Line, Col, Tlen, _, _) ->
-    yystate(7, Ics, Line, Col, Tlen+1, 4, Tlen);
-yystate(8, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
-    yystate(8, Ics, Line, Col, Tlen+1, 4, Tlen);
-yystate(8, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 90 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
-yystate(8, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
+    {11,Tlen,Ics,Line,Col,9};
+yystate(8, [61|Ics], Line, Col, Tlen, _, _) ->
+    yystate(4, Ics, Line, Col, Tlen+1, 6, Tlen);
 yystate(8, Ics, Line, Col, Tlen, _, _) ->
-    {4,Tlen,Ics,Line,Col,8};
-yystate(7, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 48, C =< 57 ->
-    yystate(23, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(7, Ics, Line, Col, Tlen, Action, Alen) ->
-    {Action,Alen,Tlen,Ics,Line,Col,7};
+    {6,Tlen,Ics,Line,Col,8};
+yystate(7, [101|Ics], Line, Col, Tlen, _, _) ->
+    yystate(19, Ics, Line, Col, Tlen+1, 0, Tlen);
+yystate(7, [69|Ics], Line, Col, Tlen, _, _) ->
+    yystate(19, Ics, Line, Col, Tlen+1, 0, Tlen);
+yystate(7, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
+    yystate(7, Ics, Line, Col, Tlen+1, 0, Tlen);
+yystate(7, Ics, Line, Col, Tlen, _, _) ->
+    {0,Tlen,Ics,Line,Col,7};
 yystate(6, [95|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(6, [84|Ics], Line, Col, Tlen, _, _) ->
-    yystate(9, Ics, Line, Col, Tlen+1, 0, Tlen);
+    yystate(45, Ics, Line, Col, Tlen+1, 15, Tlen);
+yystate(6, [65|Ics], Line, Col, Tlen, _, _) ->
+    yystate(10, Ics, Line, Col, Tlen+1, 15, Tlen);
 yystate(6, [64|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
+    yystate(45, Ics, Line, Col, Tlen+1, 15, Tlen);
 yystate(6, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(6, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 83 ->
-    yystate(27, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(6, [C|Ics], Line, Col, Tlen, _, _) when C >= 85, C =< 90 ->
-    yystate(27, Ics, Line, Col, Tlen+1, 0, Tlen);
+    yystate(45, Ics, Line, Col, Tlen+1, 15, Tlen);
+yystate(6, [C|Ics], Line, Col, Tlen, _, _) when C >= 66, C =< 90 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 15, Tlen);
 yystate(6, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
+    yystate(45, Ics, Line, Col, Tlen+1, 15, Tlen);
 yystate(6, Ics, Line, Col, Tlen, _, _) ->
-    {0,Tlen,Ics,Line,Col,6};
+    {15,Tlen,Ics,Line,Col,6};
+yystate(5, [95|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 15, Tlen);
+yystate(5, [69|Ics], Line, Col, Tlen, _, _) ->
+    yystate(1, Ics, Line, Col, Tlen+1, 15, Tlen);
+yystate(5, [64|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 15, Tlen);
+yystate(5, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 15, Tlen);
+yystate(5, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 68 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 15, Tlen);
+yystate(5, [C|Ics], Line, Col, Tlen, _, _) when C >= 70, C =< 90 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 15, Tlen);
+yystate(5, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 15, Tlen);
 yystate(5, Ics, Line, Col, Tlen, _, _) ->
-    {14,Tlen,Ics,Line,Col};
-yystate(4, [34|Ics], Line, Col, Tlen, _, _) ->
-    yystate(20, Ics, Line, Col, Tlen+1, 2, Tlen);
-yystate(4, [C|Ics], Line, Col, Tlen, _, _) when C >= 0, C =< 9 ->
-    yystate(36, Ics, Line, Col, Tlen+1, 2, Tlen);
-yystate(4, [C|Ics], Line, Col, Tlen, _, _) when C >= 11, C =< 33 ->
-    yystate(36, Ics, Line, Col, Tlen+1, 2, Tlen);
-yystate(4, [C|Ics], Line, Col, Tlen, _, _) when C >= 35 ->
-    yystate(36, Ics, Line, Col, Tlen+1, 2, Tlen);
+    {15,Tlen,Ics,Line,Col,5};
 yystate(4, Ics, Line, Col, Tlen, _, _) ->
-    {2,Tlen,Ics,Line,Col,4};
-yystate(3, Ics, Line, Col, Tlen, _, _) ->
-    {13,Tlen,Ics,Line,Col};
-yystate(2, [61|Ics], Line, Col, Tlen, Action, Alen) ->
-    yystate(13, Ics, Line, Col, Tlen+1, Action, Alen);
-yystate(2, Ics, Line, Col, Tlen, Action, Alen) ->
-    {Action,Alen,Tlen,Ics,Line,Col,2};
+    {8,Tlen,Ics,Line,Col};
+yystate(3, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 48, C =< 57 ->
+    yystate(7, Ics, Line, Col, Tlen+1, Action, Alen);
+yystate(3, Ics, Line, Col, Tlen, Action, Alen) ->
+    {Action,Alen,Tlen,Ics,Line,Col,3};
+yystate(2, [95|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 15, Tlen);
+yystate(2, [85|Ics], Line, Col, Tlen, _, _) ->
+    yystate(6, Ics, Line, Col, Tlen+1, 15, Tlen);
+yystate(2, [64|Ics], Line, Col, Tlen, _, _) ->
+    yystate(45, Ics, Line, Col, Tlen+1, 15, Tlen);
+yystate(2, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 15, Tlen);
+yystate(2, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 84 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 15, Tlen);
+yystate(2, [C|Ics], Line, Col, Tlen, _, _) when C >= 86, C =< 90 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 15, Tlen);
+yystate(2, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 15, Tlen);
+yystate(2, Ics, Line, Col, Tlen, _, _) ->
+    {15,Tlen,Ics,Line,Col,2};
 yystate(1, [95|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(1, [78|Ics], Line, Col, Tlen, _, _) ->
-    yystate(14, Ics, Line, Col, Tlen+1, 0, Tlen);
+    yystate(45, Ics, Line, Col, Tlen+1, 15, Tlen);
+yystate(1, [81|Ics], Line, Col, Tlen, _, _) ->
+    yystate(2, Ics, Line, Col, Tlen+1, 15, Tlen);
 yystate(1, [64|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
+    yystate(45, Ics, Line, Col, Tlen+1, 15, Tlen);
 yystate(1, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(1, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 77 ->
-    yystate(27, Ics, Line, Col, Tlen+1, 0, Tlen);
-yystate(1, [C|Ics], Line, Col, Tlen, _, _) when C >= 79, C =< 90 ->
-    yystate(27, Ics, Line, Col, Tlen+1, 0, Tlen);
+    yystate(45, Ics, Line, Col, Tlen+1, 15, Tlen);
+yystate(1, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 80 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 15, Tlen);
+yystate(1, [C|Ics], Line, Col, Tlen, _, _) when C >= 82, C =< 90 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 15, Tlen);
 yystate(1, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 0, Tlen);
+    yystate(45, Ics, Line, Col, Tlen+1, 15, Tlen);
 yystate(1, Ics, Line, Col, Tlen, _, _) ->
-    {0,Tlen,Ics,Line,Col,1};
+    {15,Tlen,Ics,Line,Col,1};
 yystate(0, [95|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
-yystate(0, [81|Ics], Line, Col, Tlen, _, _) ->
-    yystate(16, Ics, Line, Col, Tlen+1, 4, Tlen);
+    yystate(45, Ics, Line, Col, Tlen+1, 1, Tlen);
 yystate(0, [64|Ics], Line, Col, Tlen, _, _) ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
+    yystate(45, Ics, Line, Col, Tlen+1, 1, Tlen);
+yystate(0, [46|Ics], Line, Col, Tlen, _, _) ->
+    yystate(3, Ics, Line, Col, Tlen+1, 1, Tlen);
 yystate(0, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
-yystate(0, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 80 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
-yystate(0, [C|Ics], Line, Col, Tlen, _, _) when C >= 82, C =< 90 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
+    yystate(0, Ics, Line, Col, Tlen+1, 1, Tlen);
+yystate(0, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 90 ->
+    yystate(45, Ics, Line, Col, Tlen+1, 1, Tlen);
 yystate(0, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
-    yystate(38, Ics, Line, Col, Tlen+1, 4, Tlen);
+    yystate(45, Ics, Line, Col, Tlen+1, 1, Tlen);
 yystate(0, Ics, Line, Col, Tlen, _, _) ->
-    {4,Tlen,Ics,Line,Col,0};
+    {1,Tlen,Ics,Line,Col,0};
 yystate(S, Ics, Line, Col, Tlen, Action, Alen) ->
     {Action,Alen,Tlen,Ics,Line,Col,S}.
 
@@ -1023,21 +1217,16 @@ yyaction(0, TokenLen, YYtcs, TokenLine, _) ->
 yyaction(1, TokenLen, YYtcs, TokenLine, _) ->
     TokenChars = yypre(YYtcs, TokenLen),
     yyaction_1(TokenChars, TokenLine);
-yyaction(2, TokenLen, YYtcs, TokenLine, _) ->
-    TokenChars = yypre(YYtcs, TokenLen),
-    yyaction_2(TokenChars, TokenLine);
-yyaction(3, TokenLen, YYtcs, TokenLine, _) ->
-    TokenChars = yypre(YYtcs, TokenLen),
-    yyaction_3(TokenChars, TokenLine);
-yyaction(4, TokenLen, YYtcs, TokenLine, _) ->
-    TokenChars = yypre(YYtcs, TokenLen),
-    yyaction_4(TokenChars, TokenLine);
-yyaction(5, TokenLen, YYtcs, TokenLine, _) ->
-    TokenChars = yypre(YYtcs, TokenLen),
-    yyaction_5(TokenChars, TokenLine);
-yyaction(6, TokenLen, YYtcs, TokenLine, _) ->
-    TokenChars = yypre(YYtcs, TokenLen),
-    yyaction_6(TokenChars, TokenLine);
+yyaction(2, _, _, TokenLine, _) ->
+    yyaction_2(TokenLine);
+yyaction(3, _, _, TokenLine, _) ->
+    yyaction_3(TokenLine);
+yyaction(4, _, _, TokenLine, _) ->
+    yyaction_4(TokenLine);
+yyaction(5, _, _, TokenLine, _) ->
+    yyaction_5(TokenLine);
+yyaction(6, _, _, TokenLine, _) ->
+    yyaction_6(TokenLine);
 yyaction(7, _, _, TokenLine, _) ->
     yyaction_7(TokenLine);
 yyaction(8, _, _, TokenLine, _) ->
@@ -1046,25 +1235,87 @@ yyaction(9, _, _, TokenLine, _) ->
     yyaction_9(TokenLine);
 yyaction(10, _, _, TokenLine, _) ->
     yyaction_10(TokenLine);
-yyaction(11, _, _, TokenLine, _) ->
-    yyaction_11(TokenLine);
-yyaction(12, _, _, TokenLine, _) ->
-    yyaction_12(TokenLine);
-yyaction(13, _, _, TokenLine, _) ->
-    yyaction_13(TokenLine);
-yyaction(14, _, _, TokenLine, _) ->
-    yyaction_14(TokenLine);
-yyaction(15, _, _, _, _) ->
-    yyaction_15();
+yyaction(11, TokenLen, YYtcs, TokenLine, _) ->
+    TokenChars = yypre(YYtcs, TokenLen),
+    yyaction_11(TokenChars, TokenLine);
+yyaction(12, TokenLen, YYtcs, TokenLine, _) ->
+    TokenChars = yypre(YYtcs, TokenLen),
+    yyaction_12(TokenChars, TokenLine);
+yyaction(13, TokenLen, YYtcs, TokenLine, _) ->
+    TokenChars = yypre(YYtcs, TokenLen),
+    yyaction_13(TokenChars, TokenLine);
+yyaction(14, TokenLen, YYtcs, TokenLine, _) ->
+    TokenChars = yypre(YYtcs, TokenLen),
+    yyaction_14(TokenChars, TokenLine);
+yyaction(15, TokenLen, YYtcs, TokenLine, _) ->
+    TokenChars = yypre(YYtcs, TokenLen),
+    yyaction_15(TokenChars, TokenLine);
 yyaction(16, _, _, _, _) ->
     yyaction_16();
 yyaction(17, _, _, _, _) ->
     yyaction_17();
+yyaction(18, _, _, _, _) ->
+    yyaction_18();
 yyaction(_, _, _, _, _) -> error.
 
 -compile({inline,yyaction_0/2}).
--file("src/dial/lexer_dial.xrl", 18).
+-file("src/dial/lexer_dial.xrl", 19).
 yyaction_0(TokenChars, TokenLine) ->
+     { token, { float, TokenLine, list_to_float (TokenChars) } } .
+
+-compile({inline,yyaction_1/2}).
+-file("src/dial/lexer_dial.xrl", 22).
+yyaction_1(TokenChars, TokenLine) ->
+     { token, { integer, TokenLine, list_to_integer (TokenChars) } } .
+
+-compile({inline,yyaction_2/1}).
+-file("src/dial/lexer_dial.xrl", 25).
+yyaction_2(TokenLine) ->
+     { token, { comp, TokenLine, 'lists:member' } } .
+
+-compile({inline,yyaction_3/1}).
+-file("src/dial/lexer_dial.xrl", 26).
+yyaction_3(TokenLine) ->
+     { token, { comp, TokenLine, '==' } } .
+
+-compile({inline,yyaction_4/1}).
+-file("src/dial/lexer_dial.xrl", 27).
+yyaction_4(TokenLine) ->
+     { token, { comp, TokenLine, '/=' } } .
+
+-compile({inline,yyaction_5/1}).
+-file("src/dial/lexer_dial.xrl", 28).
+yyaction_5(TokenLine) ->
+     { token, { comp, TokenLine, '>' } } .
+
+-compile({inline,yyaction_6/1}).
+-file("src/dial/lexer_dial.xrl", 29).
+yyaction_6(TokenLine) ->
+     { token, { comp, TokenLine, '<' } } .
+
+-compile({inline,yyaction_7/1}).
+-file("src/dial/lexer_dial.xrl", 30).
+yyaction_7(TokenLine) ->
+     { token, { comp, TokenLine, '>=' } } .
+
+-compile({inline,yyaction_8/1}).
+-file("src/dial/lexer_dial.xrl", 31).
+yyaction_8(TokenLine) ->
+     { token, { comp, TokenLine, '<=' } } .
+
+-compile({inline,yyaction_9/1}).
+-file("src/dial/lexer_dial.xrl", 32).
+yyaction_9(TokenLine) ->
+     { token, { 'cond', TokenLine, 'and' } } .
+
+-compile({inline,yyaction_10/1}).
+-file("src/dial/lexer_dial.xrl", 33).
+yyaction_10(TokenLine) ->
+     { token, { 'cond', TokenLine, 'or' } } .
+
+-compile({inline,yyaction_11/2}).
+-file("src/dial/lexer_dial.xrl", 36).
+yyaction_11(TokenChars, TokenLine) ->
      Atom = list_to_existing_atom (string : to_lower (TokenChars)),
      { token, case reserved_word (Atom) of
      true -> { Atom, TokenLine } ;
@@ -1074,80 +1325,25 @@ yyaction_0(TokenChars, TokenLine) ->
      end
      end } .
 
--compile({inline,yyaction_1/2}).
--file("src/dial/lexer_dial.xrl", 27).
-yyaction_1(TokenChars, TokenLine) ->
+-compile({inline,yyaction_12/2}).
+-file("src/dial/lexer_dial.xrl", 45).
+yyaction_12(TokenChars, TokenLine) ->
      { token, { details, TokenLine, TokenChars } } .
 
--compile({inline,yyaction_2/2}).
--file("src/dial/lexer_dial.xrl", 29).
-yyaction_2(TokenChars, TokenLine) ->
+-compile({inline,yyaction_13/2}).
+-file("src/dial/lexer_dial.xrl", 47).
+yyaction_13(TokenChars, TokenLine) ->
      { token, { ids, TokenLine, TokenChars } } .
 
--compile({inline,yyaction_3/2}).
--file("src/dial/lexer_dial.xrl", 30).
-yyaction_3(TokenChars, TokenLine) ->
+-compile({inline,yyaction_14/2}).
+-file("src/dial/lexer_dial.xrl", 48).
+yyaction_14(TokenChars, TokenLine) ->
      { token, { id, TokenLine, TokenChars } } .
 
--compile({inline,yyaction_4/2}).
--file("src/dial/lexer_dial.xrl", 33).
-yyaction_4(TokenChars, TokenLine) ->
-     { token, { word, TokenLine, TokenChars } } .
-
--compile({inline,yyaction_5/2}).
--file("src/dial/lexer_dial.xrl", 35).
-yyaction_5(TokenChars, TokenLine) ->
-     { token, { float, TokenLine, list_to_float (TokenChars) } } .
-
--compile({inline,yyaction_6/2}).
--file("src/dial/lexer_dial.xrl", 38).
-yyaction_6(TokenChars, TokenLine) ->
-     { token, { integer, TokenLine, list_to_integer (TokenChars) } } .
-
--compile({inline,yyaction_7/1}).
--file("src/dial/lexer_dial.xrl", 41).
-yyaction_7(TokenLine) ->
-     { token, { '==', TokenLine } } .
-
--compile({inline,yyaction_8/1}).
--file("src/dial/lexer_dial.xrl", 42).
-yyaction_8(TokenLine) ->
-     { token, { '/=', TokenLine } } .
-
--compile({inline,yyaction_9/1}).
--file("src/dial/lexer_dial.xrl", 43).
-yyaction_9(TokenLine) ->
-     { token, { '>', TokenLine } } .
-
--compile({inline,yyaction_10/1}).
--file("src/dial/lexer_dial.xrl", 44).
-yyaction_10(TokenLine) ->
-     { token, { '<', TokenLine } } .
-
--compile({inline,yyaction_11/1}).
--file("src/dial/lexer_dial.xrl", 45).
-yyaction_11(TokenLine) ->
-     { token, { '>=', TokenLine } } .
-
--compile({inline,yyaction_12/1}).
--file("src/dial/lexer_dial.xrl", 46).
-yyaction_12(TokenLine) ->
-     { token, { '<=', TokenLine } } .
-
--compile({inline,yyaction_13/1}).
--file("src/dial/lexer_dial.xrl", 47).
-yyaction_13(TokenLine) ->
-     { token, { 'and', TokenLine } } .
-
--compile({inline,yyaction_14/1}).
--file("src/dial/lexer_dial.xrl", 48).
-yyaction_14(TokenLine) ->
-     { token, { 'or', TokenLine } } .
-
--compile({inline,yyaction_15/0}).
+-compile({inline,yyaction_15/2}).
 -file("src/dial/lexer_dial.xrl", 51).
-yyaction_15() ->
-     skip_token .
+yyaction_15(TokenChars, TokenLine) ->
+     { token, { prop, TokenLine, TokenChars } } .
 
 -compile({inline,yyaction_16/0}).
 -file("src/dial/lexer_dial.xrl", 54).
@@ -1157,5 +1353,10 @@ yyaction_16() ->
 -compile({inline,yyaction_17/0}).
 -file("src/dial/lexer_dial.xrl", 57).
 yyaction_17() ->
+     skip_token .
+
+-compile({inline,yyaction_18/0}).
+-file("src/dial/lexer_dial.xrl", 60).
+yyaction_18() ->
      skip_token .
 -file("d:/Apps/Erlang OTP/lib/parsetools-2.6/include/leexinc.hrl", 344).

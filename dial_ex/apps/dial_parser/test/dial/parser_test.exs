@@ -1,6 +1,57 @@
 defmodule Dial.ParserTest do
   use ExUnit.Case
 
+  test "dial parser QUERY HUB" do
+    code = ~c"""
+    QUERY HUB
+      WHERE status EQUAL "open"
+      AND agent CONTAIN ["agent_test-01", "agent_test-02"]
+      OR topic NOT_EQUAL "topic_test-01"
+      AND prop_test >= 99
+      AND prop_test_2 >= 99.88
+    """
+
+    {:ok, tokens, _} = :lexer_dial.string(code)
+
+    expected =
+      {
+        :sel,
+        {:type, 1, :hub},
+        {
+          :where,
+          {:prop, 2, ~c"status"},
+          {:comp, 2, :==},
+          {:id, 2, ~c"\"open\""},
+          {{:cond, 3, :and},
+           {:where, {:prop, 3, ~c"agent"}, {:comp, 3, :"lists:member"},
+            {:ids, 3, ~c"[\"agent_test-01\", \"agent_test-02\"]"},
+            {{:cond, 4, :or},
+             {:where, {:prop, 4, ~c"topic"}, {:comp, 4, :"/="}, {:id, 4, ~c"\"topic_test-01\""},
+              {{:cond, 5, :and},
+               {:where, {:prop, 5, ~c"prop_test"}, {:comp, 5, :>=}, {:integer, 5, 99},
+                {{:cond, 6, :and},
+                 {:where, {:prop, 6, ~c"prop_test_2"}, {:comp, 6, :>=}, {:float, 6, 99.88}}}}}}}}}
+        }
+      }
+
+    test_parser(:parser_dial, tokens, expected)
+  end
+
+  test "dial parser QUERY AGENT" do
+    code = ~c"""
+    QUERY AGENT
+      WHERE status EQUAL "open"
+    """
+
+    {:ok, tokens, _} = :lexer_dial.string(code)
+
+    expected =
+      {:sel, {:type, 1, :agent},
+       {:where, {:prop, 2, ~c"status"}, {:comp, 2, :==}, {:id, 2, ~c"\"open\""}}}
+
+    test_parser(:parser_dial, tokens, expected)
+  end
+
   test "dial parser DEFINE AGENT" do
     code = ~c"""
     DEFINE AGENT "agent_test-01"
