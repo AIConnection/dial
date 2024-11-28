@@ -155,9 +155,7 @@ Resposta da ontologia:
 
 ```
 
-## Proposta
-
-É realmente interessante como explorar a integração de diferentes tecnologias para criar uma solução robusta e inteligente!
+## Proposta!
 
 A ideia de usar a Web Semântica em conjunto com BPM, Agentes Inteligentes, LLM e MQTT e outros protocolos é promissora e abre um leque de possibilidades para desenvolver aplicações mais eficientes e adaptáveis.
 
