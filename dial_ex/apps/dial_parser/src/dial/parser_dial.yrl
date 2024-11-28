@@ -6,8 +6,8 @@ expr -> define type id in_term                 : {def, '$2', '$3', '$4'}.
 expr -> query type where clause                : {sel, '$2', '$4'}.
 expr -> command type id task id detail details : {cmd, '$2', '$3', '$5', '$7'}.
 
-in_term -> in type ids : {in, '$2', '$3'}.
 in_term -> in type id  : {in, '$2', '$3'}.
+in_term -> in type ids : {in, '$2', '$3'}.
 
 clause -> prop comp val      : {where, '$1', '$2', '$3'}.
 clause -> prop comp val bool : {where, '$1', '$2', '$3', '$4'}.
