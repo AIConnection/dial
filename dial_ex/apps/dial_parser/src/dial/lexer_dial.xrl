@@ -67,7 +67,6 @@ Erlang code.
 
 -define(TYPES, [
     agent, 
-    task, 
     hub
 ]).
 
@@ -75,6 +74,7 @@ Erlang code.
     define, 
     command, 
     query, 
+    task, 
     ontology,
     capability, 
     topic, 

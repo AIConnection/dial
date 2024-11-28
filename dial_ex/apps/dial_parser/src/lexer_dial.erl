@@ -18,7 +18,6 @@
 
 -define(TYPES, [
     agent, 
-    task, 
     hub
 ]).
 
@@ -26,6 +25,7 @@
     define, 
     command, 
     query, 
+    task, 
     ontology,
     capability, 
     topic, 

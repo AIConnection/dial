@@ -1,6 +1,22 @@
 defmodule Dial.ParserTest do
   use ExUnit.Case
 
+  test "dial parser COMMAND AGENT" do
+    code = ~c"""
+    COMMAND AGENT "agent_test-01"
+      TASK "task_test-01"
+      DETAIL {"prop1": "val1"}
+    """
+
+    {:ok, tokens, _} = :lexer_dial.string(code)
+
+    expected =
+      {:cmd, {:type, 1, :agent}, {:id, 1, ~c"\"agent_test-01\""}, {:id, 2, ~c"\"task_test-01\""},
+       {:details, 3, ~c"{\"prop1\": \"val1\"}"}}
+
+    test_parser(:parser_dial, tokens, expected)
+  end
+
   test "dial parser QUERY HUB" do
     code = ~c"""
     QUERY HUB
@@ -77,21 +93,6 @@ defmodule Dial.ParserTest do
 
     expected_ast =
       {:def, {:type, 1, :hub}, {:id, 1, ~c"\"hub_test-01\""},
-       {:in, {:type, 2, :agent}, {:id, 2, ~c"\"agent_test-01\""}}}
-
-    test_parser(:parser_dial, tokens, expected_ast)
-  end
-
-  test "dial parser DEFINE TASK" do
-    code = ~c"""
-    DEFINE TASK "task_test-01"
-    IN AGENT "agent_test-01"
-    """
-
-    {:ok, tokens, _} = :lexer_dial.string(code)
-
-    expected_ast =
-      {:def, {:type, 1, :task}, {:id, 1, ~c"\"task_test-01\""},
        {:in, {:type, 2, :agent}, {:id, 2, ~c"\"agent_test-01\""}}}
 
     test_parser(:parser_dial, tokens, expected_ast)

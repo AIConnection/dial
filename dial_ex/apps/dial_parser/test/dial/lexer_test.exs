@@ -25,7 +25,7 @@ defmodule Dial.LexerTest do
       {:in, 2},
       {:type, 2, :hub},
       {:ids, 2, ~c"[\"hub-1\", \"hub-2\"]"},
-      {:type, 3, :task},
+      {:task, 3},
       {:id, 3, ~c"\"task_test-1\""},
       {:detail, 4},
       {:details, 4,
