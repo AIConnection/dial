@@ -46,11 +46,12 @@
 
 Agente de transporte se registrando no Hub de Logística:
 
-```sql
-SCHEMA AGENT "TransportAgentA" IN HUB "LogisticsHub" 
-CAPABILITIES ["Transport", "Route Optimization"] 
-ONTOLOGIES ["LogisticsOntology"] 
-MQTT_TOPIC "logistics/transport-agent-a"
+```dial
+DEFINE AGENT "TransportAgentA" 
+IN HUB       "LogisticsHub" 
+CAPABILITY   ["Transport", "Route Optimization"] 
+ONTOLOGY     ["LogisticsOntology"] 
+TOPIC        "logistics/transport-agent-a"
 ```
 
 Esse comando:
@@ -63,9 +64,11 @@ Esse comando:
 
 O Hub de Saúde consulta o Serviço de Registro Global para encontrar hubs especializados em logística:
 
-```sql
-SELECT HUBS WHERE CAPABILITIES CONTAINS "Transport" 
-RETURN ["HubID", "Endpoint", "Capabilities"]
+```dial
+QUERY HUB
+IN AGENT ["Agent01", "Agent02"]
+WHERE capability CONTAINS "Transport" 
+RETURN ["HubID", "Endpoint", "Capability"]
 ```
 
 Resposta do Serviço de Registro Global:
@@ -75,7 +78,7 @@ Resposta do Serviço de Registro Global:
     {
         "HubID": "LogisticsHub",
         "Endpoint": "mqtt://global/logistics",
-        "Capabilities": ["Transport", "Delivery Scheduling"]
+        "Capability": ["Transport", "Delivery Scheduling"]
     }
 ]
 ```
@@ -84,8 +87,9 @@ Resposta do Serviço de Registro Global:
 
 Após descobrir o Hub de Logística, o Hub de Saúde consulta para identificar agentes disponíveis:
 
-```sql
-SELECT AGENTS IN HUB "LogisticsHub" 
+```dial
+SELECT AGENT 
+IN HUB "LogisticsHub" 
 WHERE STATUS = "Available" AND CAPABILITIES CONTAINS "Transport" 
 RETURN ["AgentID", "MQTT_TOPIC"]
 ```
@@ -105,8 +109,8 @@ Resposta:
 
 Após identificar o agente, o Hub de Saúde delega a tarefa de entrega:
 
-```sql
-INSERT TO AGENT "TransportAgentA" 
+```dial
+COMMAND AGENT "TransportAgentA" 
 TASK "Delivery" 
 DETAILS {
     "pickup_location": "Pharmacy X",
@@ -128,9 +132,10 @@ Resposta do agente via MQTT:
 
 O Hub de Logística consulta a LogisticsOntology para obter relações entre "veículo" e "carga":
 
-```sql
-SELECT ONTOLOGY "LogisticsOntology" 
-WHERE SUBJECT = "Vehicle" AND RELATION = "CanCarry" 
+```dial
+QUERY ONTOLOGY "LogisticsOntology" 
+IN HUB ["Hub01", "Hub02"]
+WHERE subject = "Vehicle" AND relation = "CanCarry" 
 RETURN ["Object", "Capacity"]
 ```
 
