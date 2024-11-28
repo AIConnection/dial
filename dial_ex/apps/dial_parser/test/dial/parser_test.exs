@@ -5,14 +5,14 @@ defmodule Dial.ParserTest do
     code = ~c"""
     COMMAND AGENT "agent_test-01"
       TASK "task_test-01"
-      DETAIL {"prop1": "val1"}
+      DETAIL {"prop1": "val1", "prop2": 99}
     """
 
     {:ok, tokens, _} = :lexer_dial.string(code)
 
     expected =
       {:cmd, {:type, 1, :agent}, {:id, 1, ~c"\"agent_test-01\""}, {:id, 2, ~c"\"task_test-01\""},
-       {:details, 3, ~c"{\"prop1\": \"val1\"}"}}
+       {:details, 3, ~c"{\"prop1\": \"val1\", \"prop2\": 99}"}}
 
     test_parser(:parser_dial, tokens, expected)
   end
@@ -21,10 +21,11 @@ defmodule Dial.ParserTest do
     code = ~c"""
     QUERY HUB
       WHERE status EQUAL "open"
-      AND agent CONTAIN ["agent_test-01", "agent_test-02"]
-      OR topic NOT_EQUAL "topic_test-01"
-      AND prop_test >= 99
-      AND prop_test_2 >= 99.88
+        AND agent CONTAIN ["agent_test-01", "agent_test-02"]
+        OR topic NOT_EQUAL "topic_test-01"
+        AND prop_test >= 99
+        AND prop_test_2 >= 99.88
+      RETURN ["prop01", "prop02", "prop03"]
     """
 
     {:ok, tokens, _} = :lexer_dial.string(code)
@@ -47,7 +48,8 @@ defmodule Dial.ParserTest do
                {:where, {:prop, 5, ~c"prop_test"}, {:comp, 5, :>=}, {:int, 5, 99},
                 {{:cond, 6, :and},
                  {:where, {:prop, 6, ~c"prop_test_2"}, {:comp, 6, :>=}, {:float, 6, 99.88}}}}}}}}}
-        }
+        },
+        {:ret, {:ids, 7, ~c"[\"prop01\", \"prop02\", \"prop03\"]"}}
       }
 
     test_parser(:parser_dial, tokens, expected)
@@ -57,13 +59,15 @@ defmodule Dial.ParserTest do
     code = ~c"""
     QUERY AGENT
       WHERE status EQUAL "open"
+      RETURN ["prop01"]
     """
 
     {:ok, tokens, _} = :lexer_dial.string(code)
 
     expected =
       {:sel, {:type, 1, :agent},
-       {:where, {:prop, 2, ~c"status"}, {:comp, 2, :==}, {:id, 2, ~c"\"open\""}}}
+       {:where, {:prop, 2, ~c"status"}, {:comp, 2, :==}, {:id, 2, ~c"\"open\""}},
+       {:ret, {:ids, 3, ~c"[\"prop01\"]"}}}
 
     test_parser(:parser_dial, tokens, expected)
   end
