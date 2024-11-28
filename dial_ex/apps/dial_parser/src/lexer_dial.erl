@@ -17,6 +17,7 @@
 -export([reserved_word/1]).
 
 -define(TYPES, [
+    ontology,
     agent, 
     hub
 ]).
@@ -26,7 +27,6 @@
     command, 
     query, 
     task, 
-    ontology,
     capability, 
     topic, 
     where, 

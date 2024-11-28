@@ -70,7 +70,7 @@ defmodule Dial.LexerTest do
       {:in, 2},
       {:type, 2, :hub},
       {:id, 2, ~c"\"HubA\""},
-      {:ontology, 4},
+      {:type, 4, :ontology},
       {:ids, 4, ~c"[\"OntologyA\"]"},
       {:capability, 5},
       {:ids, 5, ~c"[\"Capability1\", \"Capability2\"]"},

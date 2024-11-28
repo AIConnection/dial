@@ -58,6 +58,7 @@ defmodule Dial.ParserTest do
   test "dial parser QUERY AGENT" do
     code = ~c"""
     QUERY AGENT
+      IN HUB ["Hub01", "Hub02"]
       WHERE status EQUAL "open"
       RETURN ["prop01"]
     """
@@ -65,9 +66,28 @@ defmodule Dial.ParserTest do
     {:ok, tokens, _} = :lexer_dial.string(code)
 
     expected =
-      {:sel, {:type, 1, :agent},
-       {:where, {:prop, 2, ~c"status"}, {:comp, 2, :==}, {:id, 2, ~c"\"open\""}},
-       {:ret, {:ids, 3, ~c"[\"prop01\"]"}}}
+      {:sel, {:type, 1, :agent}, {:in, {:type, 2, :hub}, {:ids, 2, ~c"[\"Hub01\", \"Hub02\"]"}},
+       {:where, {:prop, 3, ~c"status"}, {:comp, 3, :==}, {:id, 3, ~c"\"open\""}},
+       {:ret, {:ids, 4, ~c"[\"prop01\"]"}}}
+
+    test_parser(:parser_dial, tokens, expected)
+  end
+
+  test "dial parser QUERY ONTOLOGY" do
+    code = ~c"""
+    QUERY ONTOLOGY
+      IN HUB ["Hub01", "Hub02"]
+      WHERE status EQUAL "open"
+      RETURN ["prop01"]
+    """
+
+    {:ok, tokens, _} = :lexer_dial.string(code)
+
+    expected =
+      {:sel, {:type, 1, :ontology},
+       {:in, {:type, 2, :hub}, {:ids, 2, ~c"[\"Hub01\", \"Hub02\"]"}},
+       {:where, {:prop, 3, ~c"status"}, {:comp, 3, :==}, {:id, 3, ~c"\"open\""}},
+       {:ret, {:ids, 4, ~c"[\"prop01\"]"}}}
 
     test_parser(:parser_dial, tokens, expected)
   end

@@ -66,6 +66,7 @@ Erlang code.
 -export([reserved_word/1]).
 
 -define(TYPES, [
+    ontology,
     agent, 
     hub
 ]).
@@ -75,7 +76,6 @@ Erlang code.
     command, 
     query, 
     task, 
-    ontology,
     capability, 
     topic, 
     where, 
