@@ -5,7 +5,11 @@ defmodule Dial.ParserTest do
     code = ~c"""
     COMMAND AGENT "agent_test-1"
       TASK "Task_test-01"
-      DETAILS { "Prop1": "Val1","Prop2": 999,"Prop3": 88.999 }
+      DETAILS {
+        "Prop1": "Val1",
+        "Prop2": 999,
+        "Prop3": 88.999
+      }
     """
 
     {:ok, tokens, _} = :dial_lexer.string(code)
@@ -42,7 +46,11 @@ defmodule Dial.ParserTest do
         OR topic NOT_EQUAL "topic_test-01"
         AND prop_test >= 99
         AND prop_test_2 < 88.99
-      RETURN ["prop01", "prop02", "prop03"]
+      RETURN [
+        "prop01",
+        "prop02",
+        "prop03"
+      ]
     """
 
     {:ok, tokens, _} = :dial_lexer.string(code)

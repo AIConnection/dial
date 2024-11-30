@@ -1,5 +1,7 @@
 Definitions.
 
+BRACK = \[[\s\n\r\t]*("[^"]*"\s*,*[\s\r\n\t]*)+[\s\n\r\t]*\]
+BRACE = \{[\s\n\r\t]*("[^"]*"\s*:.*\s*,*[\s\r\n\t]*)+[\s\r\n\t]*\}
 TERM  = ("[^"]*")
 SIMBOL = ("|[|])
 
@@ -7,9 +9,6 @@ KEY   = (DEFINE|AGENT|HUB|ONTOLOGY|IN|CAPABILITIES|ONTOLOGIES|HOST|TOPIC|ENDPOIN
 LOGIC = (AND|OR)
 COMP  = (=!|=|[><]=?)
 SYMB  = ([\[\]{},:])
-
-BRACE = \{.*\}
-BRACK = \[.*\]
 D	  = [0-9]
 U  	  = [A-Z]
 L	  = [a-z]
@@ -57,7 +56,7 @@ NOT_CONTAIN : {token, {comp, TokenLine, "!=:="}}.
 #+.*                           : skip_token.
 
 % Tabs, spaces, end of line
-[\s\n\r\t]+                    : skip_token.
+[\s\r\n\t]+                    : skip_token.
 
 Erlang code.
 
