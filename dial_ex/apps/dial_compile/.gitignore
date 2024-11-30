@@ -20,7 +20,7 @@ erl_crash.dump
 *.ez
 
 # Ignore package tarball (built via "mix hex.build").
-dial_lang_parser-*.tar
+dial_compile-*.tar
 
 # Temporary files, for example, from tests.
 /tmp/

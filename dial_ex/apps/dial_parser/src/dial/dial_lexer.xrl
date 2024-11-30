@@ -1,8 +1,8 @@
 Definitions.
 
-BRACK = \[[\s\n\r\t]*("[^"]*"\s*,*[\s\r\n\t]*)+[\s\n\r\t]*\]
-BRACE = \{[\s\n\r\t]*("[^"]*"\s*:.*\s*,*[\s\r\n\t]*)+[\s\r\n\t]*\}
-TERM  = ("[^"]*")
+BRACK = \[[\s\n\r\t]*("[^"]+"\s*,*[\s\r\n\t]*)+[\s\n\r\t]*\]
+BRACE = \{[\s\n\r\t]*("[^"]+"\s*:.*\s*,*[\s\r\n\t]*)+[\s\r\n\t]*\}
+TERM  = ("[^"]+")
 SIMBOL = ("|[|])
 
 KEY   = (DEFINE|AGENT|HUB|ONTOLOGY|IN|CAPABILITIES|ONTOLOGIES|HOST|TOPIC|ENDPOINT|QUERY|HUBS|AGENTS|PARAMETERS|CONTEXT|FOR|TASK|ENTITY|FROM|WHERE|RETURN|COMMAND|DETAILS|HELP|WITH)
