@@ -1,6 +1,39 @@
 defmodule Dial.ParserTest do
   use ExUnit.Case
 
+  test "dial lexer to COMMAND AGENT" do
+    code = ~c"""
+    COMMAND AGENT "agent_test-1"
+      TASK "Task_test-01"
+      DETAILS { "Prop1": "Val1","Prop2": 999,"Prop3": 88.999 }
+    """
+
+    {:ok, tokens, _} = :dial_lexer.string(code)
+
+    expected =
+      {
+        :cmd,
+        :agent,
+        {
+          :string,
+          1,
+          ~c"agent_test-1"
+        },
+        {
+          :task,
+          {
+            :string,
+            2,
+            ~c"Task_test-01"
+          }
+        },
+        {
+          :json, %{"Prop1" => "Val1", "Prop2" => 999, "Prop3" => 88.999}}
+      }
+
+    test_parser(:dial_parser, tokens, expected)
+  end
+
   test "dial parser QUERY HUB" do
     code = ~c"""
     QUERY HUBS

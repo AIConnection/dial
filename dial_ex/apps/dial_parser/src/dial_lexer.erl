@@ -15,9 +15,9 @@
 -file("src/dial/dial_lexer.xrl", 62).
 
 -define(ATOMS,
-        [define, agent, hub, ontology, in, capabilities, ontologies, host, topic, endpoint, query,
-         hubs, agents, parameters, context, for, task, entity, from, where, return, command, to,
-         details, help, with, and, or]).
+        [define, query, command, help, hub, hubs, agent, agents, ontology, ontologies, 
+        host, topic, endpoint, in, task, entity, capabilities, context, parameters, 
+        where, for, from, return, details, with, and, or]).
 
 to_atom(W) when is_list(W) ->
     list_to_existing_atom(string:to_lower(W)).
@@ -725,21 +725,21 @@ yystate(124, [C|Ics], Line, Col, Tlen, Action, Alen) when C >= 97, C =< 122 ->
 yystate(124, Ics, Line, Col, Tlen, Action, Alen) ->
     {Action,Alen,Tlen,Ics,Line,Col,124};
 yystate(123, [95|Ics], Line, Col, Tlen, _, _) ->
-    yystate(60, Ics, Line, Col, Tlen+1, 2, Tlen);
+    yystate(60, Ics, Line, Col, Tlen+1, 14, Tlen);
 yystate(123, [80|Ics], Line, Col, Tlen, _, _) ->
-    yystate(139, Ics, Line, Col, Tlen+1, 2, Tlen);
+    yystate(139, Ics, Line, Col, Tlen+1, 14, Tlen);
 yystate(123, [64|Ics], Line, Col, Tlen, _, _) ->
-    yystate(60, Ics, Line, Col, Tlen+1, 2, Tlen);
+    yystate(60, Ics, Line, Col, Tlen+1, 14, Tlen);
 yystate(123, [C|Ics], Line, Col, Tlen, _, _) when C >= 48, C =< 57 ->
-    yystate(60, Ics, Line, Col, Tlen+1, 2, Tlen);
+    yystate(60, Ics, Line, Col, Tlen+1, 14, Tlen);
 yystate(123, [C|Ics], Line, Col, Tlen, _, _) when C >= 65, C =< 79 ->
-    yystate(60, Ics, Line, Col, Tlen+1, 2, Tlen);
+    yystate(60, Ics, Line, Col, Tlen+1, 14, Tlen);
 yystate(123, [C|Ics], Line, Col, Tlen, _, _) when C >= 81, C =< 90 ->
-    yystate(60, Ics, Line, Col, Tlen+1, 2, Tlen);
+    yystate(60, Ics, Line, Col, Tlen+1, 14, Tlen);
 yystate(123, [C|Ics], Line, Col, Tlen, _, _) when C >= 97, C =< 122 ->
-    yystate(60, Ics, Line, Col, Tlen+1, 2, Tlen);
+    yystate(60, Ics, Line, Col, Tlen+1, 14, Tlen);
 yystate(123, Ics, Line, Col, Tlen, _, _) ->
-    {2,Tlen,Ics,Line,Col,123};
+    {14,Tlen,Ics,Line,Col,123};
 yystate(122, [95|Ics], Line, Col, Tlen, _, _) ->
     yystate(60, Ics, Line, Col, Tlen+1, 14, Tlen);
 yystate(122, [82|Ics], Line, Col, Tlen, _, _) ->
@@ -2679,7 +2679,7 @@ yyaction_14(TokenChars, TokenLine) ->
 -compile({inline,yyaction_15/2}).
 -file("src/dial/dial_lexer.xrl", 41).
 yyaction_15(TokenChars, TokenLine) ->
-     { token, { props, TokenLine, json : decode (TokenChars) } } .
+     { token, { json, TokenLine, TokenChars } } .
 
 -compile({inline,yyaction_16/3}).
 -file("src/dial/dial_lexer.xrl", 43).

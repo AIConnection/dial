@@ -3,7 +3,7 @@ Definitions.
 TERM  = ("[^"]*")
 SIMBOL = ("|[|])
 
-KEY   = (DEFINE|AGENT|HUB|ONTOLOGY|IN|CAPABILITIES|ONTOLOGIES|HOST|TOPIC|ENDPOINT|QUERY|HUBS|AGENTS|PARAMETERS|CONTEXT|FOR|TASK|ENTITY|FROM|WHERE|RETURN|COMMAND|TO|DETAILS|HELP|WITH)
+KEY   = (DEFINE|AGENT|HUB|ONTOLOGY|IN|CAPABILITIES|ONTOLOGIES|HOST|TOPIC|ENDPOINT|QUERY|HUBS|AGENTS|PARAMETERS|CONTEXT|FOR|TASK|ENTITY|FROM|WHERE|RETURN|COMMAND|DETAILS|HELP|WITH)
 LOGIC = (AND|OR)
 COMP  = (=!|=|[><]=?)
 SYMB  = ([\[\]{},:])
@@ -40,7 +40,7 @@ NOT_CONTAIN : {token, {comp, TokenLine, "!=:="}}.
 
 % Props
 {A}+      : {token, {prop, TokenLine, TokenChars}}.
-{BRACE}   : {token, {props, TokenLine, json:decode(TokenChars)}}.
+{BRACE}   : {token, {json, TokenLine, TokenChars}}.
 {BRACK}   : % Strip brackets
             S = lists:sublist(TokenChars, 2, TokenLen - 2),
             L = lists:map(fun(W) -> 
@@ -62,9 +62,9 @@ NOT_CONTAIN : {token, {comp, TokenLine, "!=:="}}.
 Erlang code.
 
 -define(ATOMS,
-        [define, agent, hub, ontology, in, capabilities, ontologies, host, topic, endpoint, query,
-         hubs, agents, parameters, context, for, task, entity, from, where, return, command, to,
-         details, help, with, and, or]).
+        [define, query, command, help, hub, hubs, agent, agents, ontology, ontologies, 
+        host, topic, endpoint, in, task, entity, capabilities, context, parameters, 
+        where, for, from, return, details, with, and, or]).
 
 to_atom(W) when is_list(W) ->
     list_to_existing_atom(string:to_lower(W)).

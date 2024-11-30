@@ -1,14 +1,13 @@
 Nonterminals expr def_expr def_in sel_expr sel_in sel_for sel_from sel_ret clause clause_bool val.
 Terminals define query command agent agents hub hubs context parameters ontologies ontology 
-          task capabilities entity host topic endpoint where from for in to logic prop comp 
-          int dec return string strings.
+          task capabilities entity host topic endpoint where from for in logic prop comp 
+          int dec return details json string strings.
 Rootsymbol expr.
 
 expr -> def_expr : '$1'.
 expr -> sel_expr : '$1'.
 expr -> def_expr capabilities strings : {'$1', '$3'}.
-%resolver leex [details, detail] terms using json:decode/1
-%expr -> command to agent string task details detail : {}
+expr -> command agent string task string details json : {cmd, agent, '$3', {task, '$5'}, {json, to_json('$7')}}.
 
 def_expr -> define def_in : '$2'.
 sel_expr -> query sel_in  : '$2'.
@@ -42,3 +41,8 @@ val -> string  : '$1'.
 val -> strings : '$1'.
 val -> int     : '$1'.
 val -> dec     : '$1'.
+
+Erlang code.
+
+to_json({json, _, V}) -> 
+  json:decode(list_to_binary(V)).
