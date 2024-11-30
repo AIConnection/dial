@@ -13,7 +13,7 @@ defmodule Dial.LexerTest do
   test "dial lexer to QUERY AGENT" do
     code = ~c"""
     QUERY AGENTS
-      WHERE capabilities CONTAINS "sensoriamento"
+      WHERE capabilities CONTAIN "sensoriamento"
       RETURN ["AgentId", "Capabalities", "Tasks"]
     """
 
@@ -22,7 +22,7 @@ defmodule Dial.LexerTest do
       {:agents, 1},
       {:where, 2},
       {:prop, 2, ~c"capabilities"},
-      {:comp, 2, ~c"CONTAINS"},
+      {:comp, 2, ~c"=:="},
       {:string, 2, ~c"sensoriamento"},
       {:return, 3},
       {:strings, 3, [~c"AgentId", ~c"Capabalities", ~c"Tasks"]}
@@ -72,6 +72,23 @@ defmodule Dial.LexerTest do
     ]
 
     test_lexer(:dial_lexer, code, expected_tokens)
+  end
+
+  test "dial parser DEFINE HUB" do
+    code = ~c"""
+    DEFINE HUB "hub_test-01"
+      IN HOST "dial://hostname:port"
+    """
+
+    expected = [
+      {:define, 1},
+      {:hub, 1},
+      {:string, 1, ~c"hub_test-01"},
+      {:in, 2},
+      {:host, 2},
+      {:string, 2, ~c"dial://hostname:port"}
+    ]
+    test_lexer(:dial_lexer, code, expected)
   end
 
   defp test_lexer(mod, code, expected, inspect \\ false) do

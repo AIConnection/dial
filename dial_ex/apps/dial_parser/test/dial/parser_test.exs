@@ -1,125 +1,243 @@
 defmodule Dial.ParserTest do
   use ExUnit.Case
 
-  test "dial parser COMMAND AGENT" do
-    code = ~c"""
-    COMMAND AGENT "agent_test-01"
-      TASK "task_test-01"
-      DETAIL {"prop1": "val1", "prop2": 99}
-    """
-
-    {:ok, tokens, _} = :lexer_dial.string(code)
-
-    expected =
-      {:cmd, {:type, 1, :agent}, {:id, 1, ~c"\"agent_test-01\""}, {:id, 2, ~c"\"task_test-01\""},
-       {:details, 3, ~c"{\"prop1\": \"val1\", \"prop2\": 99}"}}
-
-    test_parser(:parser_dial, tokens, expected)
-  end
-
   test "dial parser QUERY HUB" do
     code = ~c"""
-    QUERY HUB
+    QUERY HUBS
       WHERE status EQUAL "open"
         AND agent CONTAIN ["agent_test-01", "agent_test-02"]
         OR topic NOT_EQUAL "topic_test-01"
         AND prop_test >= 99
-        AND prop_test_2 >= 99.88
+        AND prop_test_2 < 88.99
       RETURN ["prop01", "prop02", "prop03"]
     """
 
-    {:ok, tokens, _} = :lexer_dial.string(code)
+    {:ok, tokens, _} = :dial_lexer.string(code)
 
     expected =
       {
         :sel,
-        {:type, 1, :hub},
+        :hub,
         {
-          :where,
-          {:prop, 2, ~c"status"},
-          {:comp, 2, :==},
-          {:id, 2, ~c"\"open\""},
-          {{:cond, 3, :and},
-           {:where, {:prop, 3, ~c"agent"}, {:comp, 3, :"lists:member"},
-            {:ids, 3, ~c"[\"agent_test-01\", \"agent_test-02\"]"},
-            {{:cond, 4, :or},
-             {:where, {:prop, 4, ~c"topic"}, {:comp, 4, :"/="}, {:id, 4, ~c"\"topic_test-01\""},
-              {{:cond, 5, :and},
-               {:where, {:prop, 5, ~c"prop_test"}, {:comp, 5, :>=}, {:int, 5, 99},
-                {{:cond, 6, :and},
-                 {:where, {:prop, 6, ~c"prop_test_2"}, {:comp, 6, :>=}, {:float, 6, 99.88}}}}}}}}}
-        },
-        {:ret, {:ids, 7, ~c"[\"prop01\", \"prop02\", \"prop03\"]"}}
+          :clause,
+          {
+            {:prop, 2, ~c"status"},
+            {:comp, 2, ~c"=="},
+            {:string, 2, ~c"open"},
+            {
+              {:logic, 3, :and},
+              {
+                {:prop, 3, ~c"agent"},
+                {:comp, 3, ~c"=:="},
+                {:strings, 3, [~c"agent_test-01", ~c"agent_test-02"]},
+                {
+                  {:logic, 4, :or},
+                  {
+                    {:prop, 4, ~c"topic"},
+                    {:comp, 4, ~c"!="},
+                    {:string, 4, ~c"topic_test-01"},
+                    {
+                      {:logic, 5, :and},
+                      {
+                        {:prop, 5, ~c"prop_test"},
+                        {:comp, 5, ~c">="},
+                        {:int, 5, 99},
+                        {
+                          {:logic, 6, :and},
+                          {
+                            {:prop, 6, ~c"prop_test_2"},
+                            {:comp, 6, ~c"<"},
+                            {:dec, 6, 88.99}
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {:ret, {:strings, 7, [~c"prop01", ~c"prop02", ~c"prop03"]}}
+        }
       }
 
-    test_parser(:parser_dial, tokens, expected)
+    test_parser(:dial_parser, tokens, expected)
+  end
+
+  test "dial parser simple QUERY HUB" do
+    code = ~c"""
+    QUERY HUBS
+      WHERE status NOT_CONTAIN ["offline", "open"]
+      RETURN ["Prop01"]
+    """
+
+    {:ok, tokens, _} = :dial_lexer.string(code)
+
+    expected =
+      {
+        :sel,
+        :hub,
+        {
+          :clause,
+          {
+            {:prop, 2, ~c"status"},
+            {:comp, 2, ~c"!=:="},
+            {:strings, 2, [~c"offline", ~c"open"]}
+          },
+          {
+            :ret,
+            {:strings, 3, [~c"Prop01"]}
+          }
+        }
+      }
+
+    test_parser(:dial_parser, tokens, expected)
   end
 
   test "dial parser QUERY AGENT" do
     code = ~c"""
-    QUERY AGENT
-      IN HUB ["Hub01", "Hub02"]
-      WHERE status EQUAL "open"
-      RETURN ["prop01"]
+    QUERY AGENTS
+      FROM HUBS ["Hub01", "Hub02"]
+      WHERE status NOT_CONTAIN ["offline", "open"]
+      RETURN ["Prop01"]
     """
 
-    {:ok, tokens, _} = :lexer_dial.string(code)
+    {:ok, tokens, _} = :dial_lexer.string(code)
 
     expected =
-      {:sel, {:type, 1, :agent}, {:in, {:type, 2, :hub}, {:ids, 2, ~c"[\"Hub01\", \"Hub02\"]"}},
-       {:where, {:prop, 3, ~c"status"}, {:comp, 3, :==}, {:id, 3, ~c"\"open\""}},
-       {:ret, {:ids, 4, ~c"[\"prop01\"]"}}}
+      {
+        :sel,
+        :agent,
+        {
+          :from,
+          :hub,
+          {:strings, 2, [~c"Hub01", ~c"Hub02"]}
+        },
+        {
+          :clause,
+          {
+            {:prop, 3, ~c"status"},
+            {:comp, 3, ~c"!=:="},
+            {:strings, 3, [~c"offline", ~c"open"]}
+          },
+          {
+            :ret,
+            {:strings, 4, [~c"Prop01"]}
+          }
+        }
+      }
 
-    test_parser(:parser_dial, tokens, expected)
+    test_parser(:dial_parser, tokens, expected)
   end
 
   test "dial parser QUERY ONTOLOGY" do
     code = ~c"""
-    QUERY ONTOLOGY
-      IN HUB ["Hub01", "Hub02"]
-      WHERE status EQUAL "open"
-      RETURN ["prop01"]
+    QUERY ONTOLOGIES
+      FROM HUB "Hub01"
+      WHERE status EQUAL "online"
+        AND capabilities CONTAIN ["Cap01", "Cap02"]
+        OR agents NOT_EQUAL "agent_test-01"
+      RETURN ["Prop01", "Prop02"]
     """
 
-    {:ok, tokens, _} = :lexer_dial.string(code)
+    {:ok, tokens, _} = :dial_lexer.string(code)
 
     expected =
-      {:sel, {:type, 1, :ontology},
-       {:in, {:type, 2, :hub}, {:ids, 2, ~c"[\"Hub01\", \"Hub02\"]"}},
-       {:where, {:prop, 3, ~c"status"}, {:comp, 3, :==}, {:id, 3, ~c"\"open\""}},
-       {:ret, {:ids, 4, ~c"[\"prop01\"]"}}}
+      {
+        :sel,
+        :owl,
+        {
+          :from,
+          :hub,
+          {:string, 2, ~c"Hub01"}
+        },
+        {
+          :clause,
+          {
+            {:prop, 3, ~c"status"},
+            {:comp, 3, ~c"=="},
+            {:string, 3, ~c"online"},
+            {
+              {:logic, 4, :and},
+              {
+                {:prop, 4, ~c"capabilities"},
+                {:comp, 4, ~c"=:="},
+                {:strings, 4, [~c"Cap01", ~c"Cap02"]},
+                {
+                  {:logic, 5, :or},
+                  {
+                    {:prop, 5, ~c"agents"},
+                    {:comp, 5, ~c"!="},
+                    {:string, 5, ~c"agent_test-01"}
+                  }
+                }
+              }
+            }
+          },
+          {
+            :ret,
+            {:strings, 6, [~c"Prop01", ~c"Prop02"]}
+          }
+        }
+      }
 
-    test_parser(:parser_dial, tokens, expected)
+    test_parser(:dial_parser, tokens, expected)
   end
 
   test "dial parser DEFINE AGENT" do
     code = ~c"""
     DEFINE AGENT "agent_test-01"
-    IN HUB ["Hub1","Hub2"]
+      IN HUB "Hub_test-01"
+      CAPABILITIES ["Cap01", "Cap02","Cap03"]
+      TOPIC "agent/test-01"
     """
 
-    {:ok, tokens, _} = :lexer_dial.string(code)
+    {:ok, tokens, _} = :dial_lexer.string(code)
 
     expected_ast =
-      {:def, {:type, 1, :agent}, {:id, 1, ~c"\"agent_test-01\""},
-       {:in, {:type, 2, :hub}, {:ids, 2, ~c"[\"Hub1\",\"Hub2\"]"}}}
+      {
+        :def,
+        :agent,
+        {:string, 1, ~c"agent_test-01"},
+        {
+          :in,
+          :hub,
+          {:string, 2, ~c"Hub_test-01"}
+        },
+        {
+          :cap,
+          {:strings, 3, [~c"Cap01", ~c"Cap02", ~c"Cap03"]}
+        },
+        {
+          :top,
+          {:string, 4, ~c"agent/test-01"}
+        }
+      }
 
-    test_parser(:parser_dial, tokens, expected_ast)
+    test_parser(:dial_parser, tokens, expected_ast)
   end
 
   test "dial parser DEFINE HUB" do
     code = ~c"""
     DEFINE HUB "hub_test-01"
-      IN AGENT "agent_test-01"
+      IN HOST "dial://hostname:port"
     """
 
-    {:ok, tokens, _} = :lexer_dial.string(code)
+    {:ok, tokens, _} = :dial_lexer.string(code)
 
     expected_ast =
-      {:def, {:type, 1, :hub}, {:id, 1, ~c"\"hub_test-01\""},
-       {:in, {:type, 2, :agent}, {:id, 2, ~c"\"agent_test-01\""}}}
+      {
+        :def,
+        :hub,
+        {:string, 1, ~c"hub_test-01"},
+        {
+          :in,
+          :host,
+          {:string, 2, ~c"dial://hostname:port"}
+        }
+      }
 
-    test_parser(:parser_dial, tokens, expected_ast)
+    test_parser(:dial_parser, tokens, expected_ast)
   end
 
   defp test_parser(mod, tokens, expected, inspect \\ false) do

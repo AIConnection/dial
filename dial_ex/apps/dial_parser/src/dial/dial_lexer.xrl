@@ -1,20 +1,26 @@
 Definitions.
-% Macro = Regex
+
+TERM  = ("[^"]*")
+SIMBOL = ("|[|])
+
+KEY   = (DEFINE|AGENT|HUB|ONTOLOGY|IN|CAPABILITIES|ONTOLOGIES|HOST|TOPIC|ENDPOINT|QUERY|HUBS|AGENTS|PARAMETERS|CONTEXT|FOR|TASK|ENTITY|FROM|WHERE|RETURN|COMMAND|TO|DETAILS|HELP|WITH)
+LOGIC = (AND|OR)
+COMP  = (=!|=|[><]=?)
+SYMB  = ([\[\]{},:])
+
+BRACE = \{.*\}
+BRACK = \[.*\]
 D	  = [0-9]
 U  	  = [A-Z]
 L	  = [a-z]
 A	  = ({U}|{L}|{D}|_|@)
-KEY   = (DEFINE|AGENT|HUB|ONTOLOGY|IN|CAPABILITIES|ONTOLOGIES|TOPIC|ENDPOINT|QUERY|HUBS|AGENTS|PARAMETERS|CONTEXT|FOR|TASK|ENTITY|FROM|WHERE|RETURN|COMMAND|TO|DETAILS|HELP|WITH)
-LOGIC = (AND|OR)
-COMP  = (=!|=|CONTAINS|[><]=?)
-SYMB  = ([\[\]{},:])
-TERM  = ("[^"]*")
-SIMBOL = ("|[|])
 
 Rules.
-% Regex|{Macro}  : {token, {id, TokenLine, TokenChars}}.
+% float e int
+{D}+\.{D}+((E|e)(\+|\-)?{D}+)? : {token, {dec, TokenLine, list_to_float(TokenChars)}}.
+{D}+	                       : {token, {int, TokenLine, list_to_integer(TokenChars)}}.
 
-% dial lang
+% Dial Lang
 {KEY}     : {token, {to_atom(TokenChars), TokenLine}}.
 {COMP}    : {token, {comp, TokenLine, TokenChars}}.
 {LOGIC}   : {token, {logic, TokenLine, to_atom(TokenChars)}}.
@@ -22,8 +28,20 @@ Rules.
             S = lists:sublist(TokenChars, 2, TokenLen - 2),
             {token, {string, TokenLine, string_gen(S)}}.
 
+% Expressions
+EQUAL       : {token, {comp, TokenLine, "=="}}.
+NOT_EQUAL   : {token, {comp, TokenLine, "!="}}.
+GTE         : {token, {comp, TokenLine, ">="}}.
+LTE         : {token, {comp, TokenLine, "<="}}.
+GT          : {token, {comp, TokenLine, ">"}}.
+LT          : {token, {comp, TokenLine, "<"}}.
+CONTAIN     : {token, {comp, TokenLine, "=:="}}.
+NOT_CONTAIN : {token, {comp, TokenLine, "!=:="}}.
+
+% Props
 {A}+      : {token, {prop, TokenLine, TokenChars}}.
-\[.*\]    : % Strip brackets
+{BRACE}   : {token, {props, TokenLine, json:decode(TokenChars)}}.
+{BRACK}   : % Strip brackets
             S = lists:sublist(TokenChars, 2, TokenLen - 2),
             L = lists:map(fun(W) -> 
                     W1 = string:trim(W),
@@ -32,20 +50,19 @@ Rules.
                 string:tokens(S, ",")),
             {token, {strings, TokenLine, L}}.
 
-% float e Int
-{D}+\.{D}+((E|e)(\+|\-)?{D}+)? : {token, {dec, TokenLine, list_to_float(TokenChars)}}.
-{D}+	                       : {token, {int, TokenLine, list_to_integer(TokenChars)}}.
-%symbol
+% Symbols
 {SYMB}                         : skip_token.
-% comment
+
+% Comments
 #+.*                           : skip_token.
-% tabs, spaces, end line
+
+% Tabs, spaces, end of line
 [\s\n\r\t]+                    : skip_token.
 
 Erlang code.
 
 -define(ATOMS,
-        [define, agent, hub, ontology, in, capabilities, ontologies, mqtt_topic, endpoint, query,
+        [define, agent, hub, ontology, in, capabilities, ontologies, host, topic, endpoint, query,
          hubs, agents, parameters, context, for, task, entity, from, where, return, command, to,
          details, help, with, and, or]).
 
