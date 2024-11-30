@@ -34,12 +34,23 @@ defmodule Dial.LexerTest do
   test "dial lexer to COMMAND" do
     code = ~c"""
     COMMAND AGENT "agent_test-1"
+      TASK "Task_test-01"
+      DETAILS {
+        "Prop1": "Val1",
+        "Prop2": 999,
+        "Prop3": 88.999
+      }
     """
 
     expected_tokens = [
       {:command, 1},
       {:agent, 1},
-      {:string, 1, ~c"agent_test-1"}
+      {:string, 1, ~c"agent_test-1"},
+      {:task, 2},
+      {:string, 2, ~c"Task_test-01"},
+      {:details, 3},
+      {:json, 3,
+       ~c"{\r\n    \"Prop1\": \"Val1\",\r\n    \"Prop2\": 999,\r\n    \"Prop3\": 88.999\r\n  }"}
     ]
 
     test_lexer(:dial_lexer, code, expected_tokens)
@@ -88,6 +99,7 @@ defmodule Dial.LexerTest do
       {:host, 2},
       {:string, 2, ~c"dial://hostname:port"}
     ]
+
     test_lexer(:dial_lexer, code, expected)
   end
 
