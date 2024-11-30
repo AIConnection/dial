@@ -2957,7 +2957,7 @@ yyaction_12(TokenLine) ->
 -compile({inline,yyaction_13/1}).
 -file("src/dial/dial_lexer.xrl", 36).
 yyaction_13(TokenLine) ->
-     { token, { comp, TokenLine, "!=:=" } } .
+     { token, { comp, TokenLine, "=!=" } } .
 
 -compile({inline,yyaction_14/2}).
 -file("src/dial/dial_lexer.xrl", 39).
