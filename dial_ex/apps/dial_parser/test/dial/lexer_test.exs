@@ -6,79 +6,72 @@ defmodule Dial.LexerTest do
     DEFINE AGENT "agent_test-01"
     """
 
-    expected = [{:define, 1}, {:type, 1, :agent}, {:id, 1, ~c"\"agent_test-01\""}]
-    test_lexer(:lexer_dial, code, expected)
+    expected = [{:define, 1}, {:agent, 1}, {:string, 1, ~c"agent_test-01"}]
+    test_lexer(:dial_lexer, code, expected)
+  end
+
+  test "dial lexer to QUERY AGENT" do
+    code = ~c"""
+    QUERY AGENTS
+      WHERE capabilities CONTAINS "sensoriamento"
+      RETURN ["AgentId", "Capabalities", "Tasks"]
+    """
+
+    expected_tokens = [
+      {:query, 1},
+      {:agents, 1},
+      {:where, 2},
+      {:prop, 2, ~c"capabilities"},
+      {:comp, 2, ~c"CONTAINS"},
+      {:string, 2, ~c"sensoriamento"},
+      {:return, 3},
+      {:strings, 3, [~c"AgentId", ~c"Capabalities", ~c"Tasks"]}
+    ]
+
+    test_lexer(:dial_lexer, code, expected_tokens)
   end
 
   test "dial lexer to COMMAND" do
     code = ~c"""
     COMMAND AGENT "agent_test-1"
-      IN HUB ["hub-1", "hub-2"]
-      TASK "task_test-1"
-      DETAIL { "pickup_location": "Pharmacy X", "delivery_location": "Hospital Y", "deadline": "2024-11-24 14:00" }
     """
 
     expected_tokens = [
       {:command, 1},
-      {:type, 1, :agent},
-      {:id, 1, ~c"\"agent_test-1\""},
-      {:in, 2},
-      {:type, 2, :hub},
-      {:ids, 2, ~c"[\"hub-1\", \"hub-2\"]"},
-      {:task, 3},
-      {:id, 3, ~c"\"task_test-1\""},
-      {:detail, 4},
-      {:details, 4,
-       ~c"{ \"pickup_location\": \"Pharmacy X\", \"delivery_location\": \"Hospital Y\", \"deadline\": \"2024-11-24 14:00\" }"}
+      {:agent, 1},
+      {:string, 1, ~c"agent_test-1"}
     ]
 
-    test_lexer(:lexer_dial, code, expected_tokens)
-  end
-
-  test "dial lexer to QUERY" do
-    code = ~c"""
-    QUERY AGENT "agent_test-1"
-      RETURN ["AgentId", "Capabalities", "etc"]
-    """
-
-    expected_tokens = [
-      {:query, 1},
-      {:type, 1, :agent},
-      {:id, 1, ~c"\"agent_test-1\""},
-      {:return, 2},
-      {:ids, 2, ~c"[\"AgentId\", \"Capabalities\", \"etc\"]"}
-    ]
-
-    test_lexer(:lexer_dial, code, expected_tokens)
+    test_lexer(:dial_lexer, code, expected_tokens)
   end
 
   test "dial lexer to DEFINE AGENT" do
     code = ~c"""
     DEFINE AGENT "agent_test-1"
-           IN HUB "HubA"
+      IN HUB "HubA"
       # COMMENT here...
-           ONTOLOGY ["OntologyA"]
-           CAPABILITY ["Capability1", "Capability2"]
+      ONTOLOGIES ["OntologyA"]
+      CAPABILITIES ["Capability1", "Capability2"]
       # COMMENT here...
-           TOPIC "agent/AgentA"
+      TOPIC "agent/AgentA"
     """
 
     expected_tokens = [
       {:define, 1},
-      {:type, 1, :agent},
-      {:id, 1, ~c"\"agent_test-1\""},
+      {:agent, 1},
+      {:string, 1, ~c"agent_test-1"},
       {:in, 2},
-      {:type, 2, :hub},
-      {:id, 2, ~c"\"HubA\""},
-      {:type, 4, :ontology},
-      {:ids, 4, ~c"[\"OntologyA\"]"},
-      {:capability, 5},
-      {:ids, 5, ~c"[\"Capability1\", \"Capability2\"]"},
+      {:hub, 2},
+      {:string, 2, ~c"HubA"},
+      {:ontologies, 4},
+      {:strings, 4, [~c"OntologyA"]},
+      {:capabilities, 5},
+      {:strings, 5, [~c"Capability1", ~c"Capability2"]},
       {:topic, 7},
-      {:id, 7, ~c"\"agent/AgentA\""}
+      {:string, 7, ~c"agent/AgentA"}
     ]
 
-    test_lexer(:lexer_dial, code, expected_tokens)
+    test_lexer(:dial_lexer, code, expected_tokens)
   end
 
   defp test_lexer(mod, code, expected, inspect \\ false) do
