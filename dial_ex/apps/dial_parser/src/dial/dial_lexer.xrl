@@ -35,7 +35,7 @@ LTE         : {token, {comp, TokenLine, "<="}}.
 GT          : {token, {comp, TokenLine, ">"}}.
 LT          : {token, {comp, TokenLine, "<"}}.
 CONTAIN     : {token, {comp, TokenLine, "=:="}}.
-NOT_CONTAIN : {token, {comp, TokenLine, "!=:="}}.
+NOT_CONTAIN : {token, {comp, TokenLine, "=!="}}.
 
 % Props
 {A}+      : {token, {prop, TokenLine, TokenChars}}.

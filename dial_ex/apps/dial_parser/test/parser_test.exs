@@ -122,7 +122,7 @@ defmodule Dial.ParserTest do
           :clause,
           {
             {:prop, 2, ~c"status"},
-            {:comp, 2, ~c"!=:="},
+            {:comp, 2, ~c"=!="},
             {:strings, 2, [~c"offline", ~c"open"]}
           },
           {
@@ -158,7 +158,7 @@ defmodule Dial.ParserTest do
           :clause,
           {
             {:prop, 3, ~c"status"},
-            {:comp, 3, ~c"!=:="},
+            {:comp, 3, ~c"=!="},
             {:strings, 3, [~c"offline", ~c"open"]}
           },
           {
