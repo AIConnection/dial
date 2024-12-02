@@ -12,7 +12,7 @@ defmodule Dial.Compile do
       {:def, :agent, {:string, 1, ~c"agent_test"}}
 
   """
-  def c(code) when is_list(code) do
+  def ast(code) when is_list(code) do
     with {:ok, tokens, _} <- :dial_lexer.string(code),
          {:ok, ast} <- :dial_parser.parse(tokens) do
       {:ok, ast}
