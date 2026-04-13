@@ -1,0 +1,65 @@
+<instrucao> ::= <define> | <query> | <command> | <help>
+
+<define> ::= "DEFINE" <tipo_entidade> <nome_entidade> <propriedades>
+
+<tipo_entidade> ::= "AGENT" | "HUB" | "ONTOLOGY"
+
+<nome_entidade> ::= '"' <identificador> '"'
+
+<propriedades> ::= <propriedade> | <propriedade> <propriedades>
+
+<propriedade> ::= "IN" <nome_entidade> 
+              | "CAPABILITIES" "[" <lista_capacidades> "]" 
+              | "ONTOLOGIES" "[" <lista_ontologias> "]" 
+              | "MQTT_TOPIC" <string> 
+              | "ENDPOINT" <string>
+
+<lista_capacidades> ::= <string> | <string> "," <lista_capacidades>
+
+<lista_ontologias> ::= <string> | <string> "," <lista_ontologias>
+
+<query> ::= "QUERY" <alvo> <contexto>? "WHERE" <condicao>? "RETURN" "[" <lista_campos> "]"
+
+<alvo> ::= "HUBS" | "AGENTS" | "PARAMETERS" | "CONTEXT"
+
+<contexto> ::= "IN" <nome_entidade> | "FOR" <entidade> "FROM" <nome_entidade>
+
+<entidade> ::= "TASK" <string> | "ENTITY" <string>
+
+<condicao> ::= <expressao> | <expressao> <operador_logico> <condicao>
+
+<expressao> ::= <campo> <operador_comparacao> <valor>
+
+<campo> ::= <identificador>
+
+<operador_comparacao> ::= "=" | "!=" | "CONTAINS" | ">" | "<" | ">=" | "<="
+
+<valor> ::= <string> | <numero> | "true" | "false"
+
+<operador_logico> ::= "AND" | "OR"
+
+<lista_campos> ::= <string> | <string> "," <lista_campos>
+
+<command> ::= "COMMAND" "TO" <alvo_comando> "TASK" <string> "DETAILS" "{" <lista_parametros> "}"
+
+<alvo_comando> ::= "AGENT" <nome_entidade> | "HUB" <nome_entidade>
+
+<lista_parametros> ::= <parametro> | <parametro> "," <lista_parametros>
+
+<parametro> ::= <string> ":" <valor>
+
+<help> ::= "HELP" "WITH" "TASK" <string> "IN" "ONTOLOGY" <nome_entidade>
+
+<string> ::= '"' <caractere>* '"'
+
+<identificador> ::= <letra> | <letra> <identificador> | <letra> <digito> <identificador>
+
+<letra> ::= "A" | "B" | ... | "Z" | "a" | "b" | ... | "z"
+
+<digito> ::= "0" | "1" | ... | "9"
+
+<numero> ::= <digito> | <digito> <numero>
+
+<caractere> ::= <letra> | <digito> | <simbolo>
+
+<simbolo> ::= "!" | "@" | "#" | ... | "/" | ":" | ";" | ... | "{" | "}" | ...
